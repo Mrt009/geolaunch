@@ -1,0 +1,2239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Georbit | Independent Nonprofit Research Association</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* === RESET === */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --pink: #7C3AED;
+      --pink-dark: color-mix(in srgb, var(--pink), #000 24%);
+      --black: #F0F0F0;
+      --white: #111111;
+      --gray-light: #1A1A1A;
+      --gray-footer: #0A0A0A;
+      --text-primary: #F0F0F0;
+      --text-secondary: #BBBBBB;
+      --text-muted: #999999;
+      --bg-body: #000000;
+      --bg-header: rgba(0,0,0,0.65);
+      --bg-card: #141414;
+      --bg-card-border: #222222;
+      --bg-input: #1A1A1A;
+      --input-border: #333333;
+      --gallery-item-bg: #1A1A1A;
+      --gallery-item-text: #CCCCCC;
+      --mega-menu-bg: rgba(13,13,13,0.72);
+      --font-heading: 'Manrope', sans-serif;
+      --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen-Sans, Ubuntu, Cantarell, sans-serif;
+      --container-max: 1600px;
+      --container-pad: 25px;
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--text-primary);
+      background: var(--bg-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+    }
+
+    /* === HEADER === */
+    .header-main {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .header-main__container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+      height: 100px;
+    }
+    .header-main__logo img {
+      height: 40px;
+      width: auto;
+    }
+    .header-main__logo-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-main__logo-text .logo-icon {
+      width: 36px;
+      height: 36px;
+      display: none;
+    }
+    .header-main__logo-img {
+      width: 112px;
+      min-width: 112px;
+      height: 96px;
+      -webkit-mask-image: url('assets/logo.png');
+      mask-image: url('assets/logo.png');
+      -webkit-mask-size: 160% 160%;
+      mask-size: 160% 160%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      background-color: var(--pink);
+    }
+    .header-main__logo-text .logo-wordmark {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 1;
+    }
+    .header-main__logo-text .logo-sub {
+      font-family: var(--font-heading);
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+    .nav__menu {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    .nav__menu .menu-item-parent-link {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 28px;
+      color: var(--text-primary);
+      padding: 36px 20px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s;
+    }
+    .nav__menu .menu-item-parent-link:hover { opacity: 0.6; }
+    .menu-item-chevron { display: inline-flex; }
+
+    /* Mega-menu dropdown */
+    .nav__menu > li { position: relative; }
+    .mega-menu {
+      display: none;
+      position: fixed;
+      top: 100px;
+      left: 0;
+      right: 0;
+      background: var(--mega-menu-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 40px 40px 36px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+      z-index: 999;
+      justify-content: center;
+    }
+    .mega-menu__inner {
+      display: flex;
+      gap: 40px;
+      max-width: var(--container-max);
+      width: 100%;
+      padding: 0 var(--container-pad);
+    }
+    .nav__menu > li:hover > .mega-menu,
+    .nav__menu > li:focus-within > .mega-menu { display: flex; }
+    .nav__menu > li:hover > .menu-item-parent-link,
+    .nav__menu > li:focus-within > .menu-item-parent-link { color: var(--pink); }
+    .nav__menu > li:hover > .menu-item-parent-link .menu-item-chevron svg path,
+    .nav__menu > li:focus-within > .menu-item-parent-link .menu-item-chevron svg path { stroke: var(--pink); }
+    .mega-menu__intro {
+      min-width: 200px;
+      max-width: 240px;
+      flex-shrink: 0;
+    }
+    .mega-menu__accent {
+      width: 60px;
+      height: 6px;
+      background: var(--pink);
+      margin-bottom: 16px;
+    }
+    .mega-menu__intro h3 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .mega-menu__intro p {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .mega-menu__links {
+      display: flex;
+      gap: 40px;
+      flex: 1;
+    }
+    .mega-menu__col { min-width: 160px; }
+    .mega-menu__col a {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--black);
+      padding: 8px 0;
+      transition: color 0.15s;
+    }
+    .mega-menu__col a:hover { color: var(--pink); }
+    .mega-menu__coming-soon { display: block; padding: 8px 0; color: var(--text-muted); font-family: var(--font-heading); font-size: 18px; font-weight: 600; white-space: nowrap; }
+    .mega-menu__coming-soon small { display: inline-block; margin-left: 7px; color: var(--pink); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; vertical-align: 2px; }
+
+    .header-main__utils {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .header-main__partners a {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--black);
+      transition: opacity 0.2s;
+    }
+    .header-main__partners a:hover { opacity: 0.6; }
+    .header-main__lang {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--black);
+    }
+    .header-main__search-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+    }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .mobile-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      margin: 6px 0;
+    }
+
+    /* === HERO === */
+    .hero-1 {
+      position: relative;
+      background: transparent;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-1__background {
+      display: none;
+    }
+    .hero-1__content {
+      position: relative;
+      z-index: 2;
+      padding: 0 0 0 clamp(25px, 4vw, 80px);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 55%;
+    }
+    .hero-1__label {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+    }
+    .hero-1__label::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 3px;
+      background: var(--pink);
+      border-radius: 2px;
+    }
+    .hero-1__heading {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #FFFFFF;
+      max-width: 750px;
+      margin-bottom: 24px;
+    }
+    .hero-1__heading .accent {
+      color: var(--pink);
+    }
+    .hero-1__subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(16px, 1.8vw, 20px);
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.6);
+      max-width: 600px;
+      margin-bottom: 36px;
+      min-height: 52px;
+    }
+    .hero-1__subtitle .typed-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--pink);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: cursorBlink 0.7s step-end infinite;
+    }
+    @keyframes cursorBlink { 50% { opacity: 0; } }
+    .hero-1__cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+    .hero-1__btn {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-1__btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .hero-1__btn--primary {
+      background: var(--pink);
+      color: #FFF;
+      border: none;
+    }
+    .hero-1__btn--secondary {
+      background: transparent;
+      color: #FFF;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    .hero-1__btn--secondary:hover {
+      border-color: rgba(255,255,255,0.6);
+    }
+    .hero-1__areas {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .hero-1__area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-1__area-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+    }
+    .hero-1__area-label {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .hero-1__cards {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-1__card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      max-width: 380px;
+      transition: background 0.2s;
+      display: block;
+    }
+    .hero-1__card:hover { background: rgba(255,255,255,0.25); }
+    .hero-1__card-label {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+    }
+    .hero-1__card-title {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #FFFFFF;
+    }
+
+    /* === SPACER === */
+    .wp-block-spacer {
+      height: 60px;
+    }
+    .wp-block-spacer--sm { height: 30px; }
+    .wp-block-spacer--lg { height: 80px; }
+
+    /* === BLOCKS-PIXELS (text + pixel art section) === */
+    .blocks-pixels {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .blocks-pixels--right { flex-direction: row; }
+    .blocks-pixels--left { flex-direction: row-reverse; }
+    .blocks-pixels__content {
+      flex: 1;
+      max-width: 700px;
+    }
+    .blocks-pixels__content h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+    .blocks-pixels__content p {
+      font-size: 24px;
+      line-height: 34px;
+      color: var(--black);
+    }
+    .blocks-pixels__pixels {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+    .blocks-pixels__image {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 5/4;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* === INFO CARDS (2-column gradient cards) === */
+    .info-cards-row {
+      display: flex;
+      gap: 24px;
+    }
+    .info-card {
+      flex: 1;
+      border-radius: 0;
+      overflow: hidden;
+    }
+    .info-card__container {
+      background: var(--pink);
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+    .info-card__container--alt {
+      background: linear-gradient(180deg, var(--pink) 0%, #b8006e 100%);
+    }
+    .info-card__container--img {
+      position: relative;
+    }
+    .info-card__bg-image {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+    }
+    .info-card__text {
+      position: relative;
+      z-index: 2;
+    }
+    .info-card__text h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 3.5vw, 55px);
+      font-weight: 700;
+      line-height: 1;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+    .info-card__text p {
+      font-size: 20px;
+      line-height: 28px;
+      color: #FFFFFF;
+      margin-top: 20px;
+    }
+    .info-card__button {
+      position: relative;
+      z-index: 2;
+      margin-top: 30px;
+    }
+    .info-card__button a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--pink);
+      font-family: var(--font-heading);
+      font-size: clamp(18px, 2vw, 30px);
+      font-weight: 700;
+      line-height: 1;
+      padding: 15px 30px 12px;
+      border-radius: 10px;
+      transition: opacity 0.2s;
+    }
+    .info-card__button a:hover { opacity: 0.85; }
+
+    /* === STATISTICS GRID === */
+    .statistics-grid__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .statistics-grid__grid-item {
+      background: transparent;
+      padding: 0;
+      text-align: center;
+    }
+    .statistics-grid__title {
+      font-family: var(--font-heading);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--pink);
+    }
+    .statistics-grid__description {
+      font-family: var(--font-heading);
+      font-size: clamp(14px, 1.2vw, 18px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      margin-top: 12px;
+    }
+
+    /* === CALLOUT (Meet our researchers) === */
+    .callout {
+      position: relative;
+      overflow: hidden;
+    }
+    .callout__container {
+      background: var(--pink);
+      border-radius: 30px;
+      padding: 60px 50px;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .callout__text {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+    .callout__text h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 700;
+      line-height: 1;
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+    .callout__text p {
+      font-size: 20px;
+      line-height: 28px;
+      color: #FFFFFF;
+      margin-bottom: 30px;
+    }
+    .callout__button a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--pink);
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      padding: 15px 30px 12px;
+      border-radius: 10px;
+      transition: opacity 0.2s;
+    }
+    .callout__button a:hover { opacity: 0.85; }
+    .callout__pixels {
+      position: absolute;
+      right: -20px;
+      top: -20px;
+      opacity: 0.15;
+    }
+
+    /* === GALLERY (Partner Logos / Faculty Labs) === */
+    .gallery {
+      padding: 20px 0;
+    }
+    .gallery__header {
+      margin-bottom: 40px;
+    }
+    .gallery__header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .gallery__header p {
+      font-size: 20px;
+      line-height: 28px;
+      max-width: 700px;
+    }
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+    .gallery__item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: var(--gallery-item-bg);
+      border-radius: 12px;
+      min-height: 80px;
+      transition: transform 0.2s;
+    }
+    .gallery__item:hover { transform: scale(1.05); }
+    .gallery__item-text {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gallery-item-text);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* === CASE STUDIES === */
+    .case-studies {
+      padding: 20px 0;
+    }
+    .case-studies__header {
+      margin-bottom: 40px;
+    }
+    .case-studies__header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+    .case-studies__header p {
+      font-size: 20px;
+      line-height: 28px;
+      max-width: 700px;
+    }
+    .case-studies__grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .post {
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--bg-card-border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .post:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+    .post__image-container {
+      height: 180px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gallery-item-bg);
+    }
+    .post__image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .post__image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .post__content {
+      padding: 20px;
+    }
+    .post__type {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--pink);
+      margin-bottom: 10px;
+    }
+    .post__title {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--black);
+    }
+
+    /* === LATEST POSTS (Blog/Insights) === */
+    .posts {
+      padding: 20px 0;
+    }
+    .posts__header h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 40px;
+    }
+    .posts__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .signup-section {
+      background: var(--gray-light);
+      border-radius: 30px;
+      padding: 60px 50px;
+      color: var(--text-primary);
+    }
+    .signup-section__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .signup-section__text h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .signup-section__text p {
+      font-size: 20px;
+      line-height: 28px;
+    }
+    .signup-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .signup-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .signup-form label {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--black);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .signup-form label span { color: var(--pink); }
+    .signup-form input,
+    .signup-form select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      transition: border-color 0.2s;
+    }
+    .signup-form input:focus,
+    .signup-form select:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+    .signup-form .form-consent {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .signup-form .form-consent a {
+      color: var(--pink);
+      text-decoration: underline;
+    }
+    .signup-form button {
+      align-self: flex-start;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      padding: 14px 40px 11px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .signup-form button:hover { opacity: 0.8; }
+
+    /* === FOOTER === */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      background: var(--gray-footer);
+      padding: 60px 0 40px;
+      color: var(--text-primary);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer__col h4 {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 16px;
+    }
+    .footer__col a {
+      display: block;
+      font-size: 16px;
+      color: var(--black);
+      padding: 4px 0;
+      transition: opacity 0.2s;
+    }
+    .footer__col a:hover { opacity: 0.6; }
+    .footer__bottom {
+      border-top: 1px solid var(--input-border);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer__bottom-text {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .footer__social {
+      display: flex;
+      gap: 16px;
+    }
+    .footer__social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      transition: opacity 0.2s;
+    }
+    .footer__social a:hover { opacity: 0.6; }
+    .footer__social svg { width: 20px; height: 20px; fill: var(--text-primary); }
+
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 24px;
+      margin-bottom: 0;
+    }
+    .theme-picker__label {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .theme-picker__dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .theme-picker__dot:hover {
+      transform: scale(1.25);
+    }
+    .theme-picker__dot.active {
+      border-color: #FFFFFF;
+      transform: scale(1.2);
+    }
+
+    /* === HOME CAROUSEL (research to results) === */
+    .hc-wrap { position: relative; width: 100vw; margin-left: calc(-50vw + 50%); overflow: hidden; padding: 50px 0 40px; }
+    .hc-wrap::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%); width: 500px; height: 500px; background: radial-gradient(circle, color-mix(in srgb, var(--pink) 18%, transparent) 0%, color-mix(in srgb, var(--pink) 6%, transparent) 40%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; }
+    .hc-track { display: flex; align-items: center; justify-content: center; perspective: 1200px; position: relative; height: 560px; }
+    .hc-card { position: absolute; width: 300px; height: 440px; border-radius: 22px; overflow: hidden; cursor: pointer; transition: all 0.65s cubic-bezier(0.23, 1, 0.32, 1); will-change: transform, opacity, filter; border: 1px solid rgba(255,255,255,0.06); text-decoration: none; color: inherit; display: block; }
+    .hc-card.hc-center { width: 360px; height: 520px; opacity: 1; transform: translateX(-50%) scale(1) rotateY(0deg); z-index: 5; filter: brightness(1); box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 40px color-mix(in srgb, var(--pink) 10%, transparent); border-color: rgba(255,255,255,0.12); left: 50%; }
+    .hc-card.hc-l1 { opacity: 0.8; transform: translateX(-50%) scale(0.88) rotateY(6deg); z-index: 4; filter: brightness(0.65); left: 24%; }
+    .hc-card.hc-r1 { opacity: 0.8; transform: translateX(-50%) scale(0.88) rotateY(-6deg); z-index: 4; filter: brightness(0.65); left: 76%; }
+    .hc-card.hc-l2 { opacity: 0.45; transform: translateX(-50%) scale(0.75) rotateY(12deg); z-index: 3; filter: brightness(0.4) blur(1px); left: 4%; }
+    .hc-card.hc-r2 { opacity: 0.45; transform: translateX(-50%) scale(0.75) rotateY(-12deg); z-index: 3; filter: brightness(0.4) blur(1px); left: 96%; }
+    .hc-card.hc-hide { opacity: 0; transform: translateX(-50%) scale(0.6); z-index: 1; pointer-events: none; left: 50%; }
+    .hc-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+    .hc-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(0,0,0,0.85) 100%); }
+    .hc-badge { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 10px; padding: 6px 12px; font-family: var(--font-heading); font-size: 11px; font-weight: 700; color: #FFF; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 5px; }
+    .hc-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+    .hc-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; }
+    .hc-lab { font-family: var(--font-heading); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--pink); margin-bottom: 8px; }
+    .hc-title { font-family: var(--font-heading); font-size: 17px; font-weight: 800; color: #FFF; line-height: 1.3; margin-bottom: 8px; }
+    .hc-card.hc-center .hc-title { font-size: 21px; }
+    .hc-meta { font-size: 12px; color: rgba(255,255,255,0.5); display: flex; align-items: center; gap: 6px; }
+    .hc-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; position: relative; z-index: 10; }
+    .hc-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); border: none; cursor: pointer; transition: all 0.3s; padding: 0; }
+    .hc-dot.active { background: var(--pink); width: 28px; border-radius: 4px; }
+    .hc-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); color: #FFF; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .hc-btn:hover { background: var(--pink); border-color: var(--pink); }
+    .hc-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* === NEWS & ANNOUNCEMENTS COMPONENT === */
+    .news-component { background: var(--bg-body); border-radius: 0; padding: 0; overflow: hidden; position: relative; }
+    .news-section { padding: 0; }
+    .news-layout { display: grid; grid-template-columns: 1fr minmax(280px, 0.4fr); gap: 0; min-height: 0; }
+    .news-left { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+    .news-featured { position: relative; border-radius: 0; overflow: hidden; min-height: 420px; display: flex; flex-direction: column; justify-content: center; }
+    .news-featured__bg { position: absolute; inset: 0; background-size: cover; background-position: 70% 35%; }
+    .news-featured__overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%); }
+    .news-featured__badge { position: absolute; top: 28px; left: 28px; background: transparent; color: var(--pink); font-family: var(--font-heading); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 0; border: 0; border-radius: 0; box-shadow: none; z-index: 2; }
+    .news-featured__content { position: relative; z-index: 2; padding: 80px 32px 32px; max-width: 60%; }
+    .news-featured__title { font-family: var(--font-heading); font-size: clamp(32px, 3.5vw, 50px); font-weight: 900; color: #FFF; line-height: 1.1; margin-bottom: 18px; }
+    .news-featured__desc { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.65; margin-bottom: 0; font-style: italic; }
+    .news-trending-section { padding: 28px 24px 0; }
+    .news-trending-label { font-family: var(--font-heading); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .news-trending-label svg { color: var(--text-muted); }
+    .news-trending-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .news-trending-item { text-decoration: none; color: inherit; display: block; transition: opacity 0.2s; }
+    .news-trending-item:hover { opacity: 0.8; }
+    .news-trending-item__img { width: 100%; height: 160px; border-radius: 10px; background-size: cover; background-position: center; margin-bottom: 12px; }
+    .news-trending-item__title { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-primary); line-height: 1.35; }
+    .news-pagination { display: flex; align-items: center; gap: 8px; justify-content: center; padding: 28px 0 24px; }
+    .news-pagination__btn { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--bg-card-border); background: transparent; color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; transition: all 0.2s; }
+    .news-pagination__btn:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+    .news-pagination__num { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--bg-card-border); background: transparent; color: var(--text-muted); display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: var(--font-heading); font-size: 14px; font-weight: 700; transition: all 0.2s; }
+    .news-pagination__num:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+    .news-pagination__num--active { background: var(--pink); border-color: var(--pink); color: #FFF; }
+    .news-sidebar { display: flex; flex-direction: column; gap: 0; padding: 28px 32px; border-left: 1px solid rgba(255,255,255,0.08); align-self: stretch; grid-row: 1 / -1; grid-column: 2; }
+    .news-sidebar__label { font-family: var(--font-heading); font-size: clamp(22px, 2.5vw, 30px); font-weight: 800; color: var(--pink); padding: 0 0 20px; display: flex; align-items: center; gap: 12px; }
+    .news-sidebar__label svg { width: 28px; height: 28px; }
+    .news-sidebar__item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--bg-card-border); text-decoration: none; color: inherit; transition: opacity 0.2s; }
+    .news-sidebar__item:first-of-type { border-top: 1px solid var(--bg-card-border); }
+    .news-sidebar__item:hover { opacity: 0.8; }
+    .news-sidebar__thumb { width: 110px; height: 80px; border-radius: 8px; flex-shrink: 0; background-size: cover; background-position: center; }
+    .news-sidebar__info { flex: 1; }
+    .news-sidebar__title { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-primary); line-height: 1.35; margin-bottom: 8px; }
+    .news-sidebar__date { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 1024px) {
+      .statistics-grid__grid { grid-template-columns: repeat(2, 1fr); }
+      .case-studies__grid { grid-template-columns: repeat(2, 1fr); }
+      .posts__grid { grid-template-columns: repeat(2, 1fr); }
+      .info-cards-row { flex-direction: column; }
+      .blocks-pixels { flex-direction: column; gap: 30px; }
+    }
+    @media (max-width: 768px) {
+      .header-main__container { height: 84px; }
+      .header-main__logo-img { width: 88px; min-width: 88px; height: 78px; }
+      .header-main__logo-text .logo-wordmark { font-size: 23px; }
+      .nav__menu { display: none; }
+      .header-main__utils .header-main__partners,
+      .header-main__utils .header-main__lang,
+      .header-main__utils .header-main__search-btn { display: none; }
+      .mobile-toggle { display: block; }
+      .statistics-grid__grid { grid-template-columns: 1fr 1fr; }
+      .case-studies__grid { grid-template-columns: 1fr; }
+      .posts__grid { grid-template-columns: 1fr; }
+      .news-layout { grid-template-columns: 1fr; }
+      .news-trending-row { grid-template-columns: 1fr; }
+      .news-featured__content { max-width: 100%; }
+      .signup-section__inner { grid-template-columns: 1fr; gap: 30px; }
+      .signup-form .form-row { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .callout__container { padding: 40px 24px; flex-direction: column; }
+      .signup-section { padding: 40px 24px; }
+      .hero-1__heading { font-size: 32px; }
+      .hero-1__cta { flex-direction: column; align-items: flex-start; }
+      .hero-1__areas { gap: 20px; }
+      .gallery__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Pixel pattern for decorative use */
+    .pixel-pattern {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+    }
+    .pixel-cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+    }
+    /* === THREE.JS CANVAS === */
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; will-change: contents; }
+    .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 44%, transparent 52%, rgba(0,0,0,.6) 100%); }
+    .loader-space { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; flex-direction: column; transition: opacity .7s; }
+    .loader-space.done { opacity: 0; pointer-events: none; }
+    .loader-space__text { font-family: var(--font-heading); font-size: 22px; font-weight: 800; color: #F0F0F0; letter-spacing: 2px; }
+    .loader-space__bar { width: 120px; height: 2px; background: #222; margin-top: 16px; border-radius: 2px; overflow: hidden; }
+    .loader-space__bar::after { content: ''; display: block; width: 100%; height: 100%; background: var(--pink); animation: loaderAnim 1.2s ease-in-out infinite; }
+    @keyframes loaderAnim { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .main-content { position: relative; z-index: 2; background: var(--bg-body); }
+  </style>
+  <script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <link rel="stylesheet" href="/assets/responsive.css">
+</head>
+<body>
+
+  <!-- Loading screen -->
+  <div class="loader-space" id="loader-space">
+    <div class="loader-space__text">GEORBIT</div>
+    <div class="loader-space__bar"></div>
+  </div>
+
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header-main" id="header-main">
+    <div class="header-main__container">
+      <div class="header-main__logo">
+        <a href="/" class="header-main__logo-text" aria-label="Georbit">
+          <div class="header-main__logo-img"></div>
+          <span>
+            <span class="logo-wordmark">Georbit</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="header-main__nav" aria-label="Main navigation">
+        <ul class="nav__menu">
+          <!-- Research & Labs -->
+          <li>
+            <a class="menu-item-parent-link" href="research.html">
+              <span>Research &amp; Labs</span>
+              <span class="menu-item-chevron"><svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M0.354 0.354L4.854 4.854L9.354 0.354" stroke="currentColor" stroke-opacity="0.63"/></svg></span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-menu__inner">
+                <div class="mega-menu__intro">
+                  <div class="mega-menu__accent"></div>
+                  <h3>Research &amp; Labs</h3>
+                  <p>Advancing open research and developing talent. Explore publications, fellowships, career opportunities, and our faculty laboratories.</p>
+                </div>
+                <div class="mega-menu__links">
+                  <div class="mega-menu__col">
+                    <a href="research.html">Core Research Areas</a>
+                    <a href="about.html#faculty">Research Team</a>
+                    <a href="publications.html">Publications &amp; Papers</a>
+                    <a href="research.html">Faculty Laboratories</a>
+                  </div>
+                  <div class="mega-menu__col">
+                    <a href="fellowship.html">Fellowships & Research Internships</a>
+                    <span class="mega-menu__coming-soon" aria-disabled="true">Research Opportunities <small>Coming Soon</small></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <!-- Publications -->
+          <li>
+            <a class="menu-item-parent-link" href="publications.html">
+              <span>Publications</span>
+              <span class="menu-item-chevron"><svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M0.354 0.354L4.854 4.854L9.354 0.354" stroke="currentColor" stroke-opacity="0.63"/></svg></span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-menu__inner">
+                <div class="mega-menu__intro">
+                  <div class="mega-menu__accent"></div>
+                  <h3>Publications</h3>
+                  <p>Technical papers, preprints, and verifiable research implementations from Georbit's laboratories — every system is open-source.</p>
+                </div>
+                <div class="mega-menu__links">
+                  <div class="mega-menu__col">
+                    <a href="publications.html">Research Papers</a>
+                    <a href="publications.html">Technical Systems</a>
+                    <a href="publications.html">Preprints</a>
+                  </div>
+                  <div class="mega-menu__col">
+                    <a href="publications.html">Open-Source Code</a>
+                    <a href="publications.html#patents">USPTO Patents</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <!-- Impact -->
+          <li>
+            <a class="menu-item-parent-link" href="about.html">
+              <span>Impact</span>
+              <span class="menu-item-chevron"><svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M0.354 0.354L4.854 4.854L9.354 0.354" stroke="currentColor" stroke-opacity="0.63"/></svg></span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-menu__inner">
+                <div class="mega-menu__intro">
+                  <div class="mega-menu__accent"></div>
+                  <h3>Impact</h3>
+                  <p>See how Georbit's open research is driving measurable results across industry and academia.</p>
+                </div>
+                <div class="mega-menu__links">
+                  <div class="mega-menu__col">
+                    <a href="about.html">Key Statistics</a>
+                    <a href="publications.html">Case Studies</a>
+                    <a href="research.html">Industry Partners</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+          <!-- About -->
+          <li>
+            <a class="menu-item-parent-link" href="about.html">
+              <span>About</span>
+              <span class="menu-item-chevron"><svg width="10" height="7" viewBox="0 0 10 7" fill="none"><path d="M0.354 0.354L4.854 4.854L9.354 0.354" stroke="currentColor" stroke-opacity="0.63"/></svg></span>
+            </a>
+            <div class="mega-menu">
+              <div class="mega-menu__inner">
+                <div class="mega-menu__intro">
+                  <div class="mega-menu__accent"></div>
+                  <h3>About</h3>
+                  <p>Learn about Georbit, our mission, research association, and how to get involved.</p>
+                </div>
+                <div class="mega-menu__links">
+                  <div class="mega-menu__col">
+                    <a href="about.html">Our Mission</a>
+                    <a href="about.html#team">Team &amp; Leadership</a>
+                  </div>
+                  <div class="mega-menu__col">
+                    <a href="contact.html">Contact</a>
+                    <a href="blog.html">Media</a>
+                    <a href="blog.html">News</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-main__utils">
+        <button class="header-main__search-btn" aria-label="Search">
+          <svg width="19" height="19" viewBox="0 0 19 19" fill="none"><path d="M17.47 18.53a.75.75 0 001.06-1.06l-1.06 1.06zM15.25 8.5a6.75 6.75 0 01-6.75 6.75v1.5A8.25 8.25 0 0016.75 8.5h-1.5zM8.5 15.25A6.75 6.75 0 011.75 8.5H.25A8.25 8.25 0 008.5 16.75v-1.5zM1.75 8.5A6.75 6.75 0 018.5 1.75V.25A8.25 8.25 0 00.25 8.5h1.5zM8.5 1.75a6.75 6.75 0 016.75 6.75h1.5A8.25 8.25 0 008.5.25v1.5zm10.03 15.78l-4.19-4.19-1.06 1.06 4.19 4.19 1.06-1.06z" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <div class="hero-1">
+      <div class="hero-1__background"></div>
+      <div class="hero-1__content">
+        <div class="hero-1__label">Research &middot; Engineering &middot; Innovation</div>
+        <h1 class="hero-1__heading">Advancing Intelligence Beyond <span class="accent">Boundaries.</span></h1>
+        <p class="hero-1__subtitle"><span id="typed-line"></span><span class="typed-cursor"></span></p>
+        <div class="hero-1__cta">
+          <a href="research.html#labs" class="hero-1__btn hero-1__btn--primary">Explore Research &rarr;</a>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="main-content">
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== BRIDGING SECTION (Pixels + Text) ===== -->
+    <div class="container" id="research">
+      <div class="blocks-pixels blocks-pixels--right">
+        <div class="blocks-pixels__content">
+          <h2>Bridging research and real-world systems</h2>
+          <p>Georbit is an autonomous, independent nonprofit association deeply engaged in research. Through faculty-led laboratories, open-source work, and peer-reviewed publications, we pursue rigorous, verifiable research across intelligent technologies and systems.</p>
+        </div>
+        <div class="blocks-pixels__pixels">
+          <!-- Decorative pixel mosaic -->
+          <svg width="400" height="320" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="200" y="0" width="40" height="40" fill="var(--pink)"/><rect x="240" y="0" width="40" height="40" fill="var(--pink)" opacity="0.6"/>
+            <rect x="280" y="0" width="40" height="40" fill="var(--pink)" opacity="0.3"/><rect x="320" y="0" width="40" height="40" fill="var(--pink)"/>
+            <rect x="160" y="40" width="40" height="40" fill="var(--pink)" opacity="0.4"/><rect x="200" y="40" width="40" height="40" fill="var(--pink)"/>
+            <rect x="240" y="40" width="40" height="40" fill="var(--pink)"/><rect x="280" y="40" width="40" height="40" fill="var(--pink)" opacity="0.7"/>
+            <rect x="320" y="40" width="40" height="40" fill="var(--pink)"/><rect x="360" y="40" width="40" height="40" fill="var(--pink)" opacity="0.3"/>
+            <rect x="120" y="80" width="40" height="40" fill="var(--pink)" opacity="0.2"/><rect x="160" y="80" width="40" height="40" fill="var(--pink)"/>
+            <rect x="200" y="80" width="40" height="40" fill="var(--pink)"/><rect x="240" y="80" width="40" height="40" fill="var(--pink)"/>
+            <rect x="280" y="80" width="40" height="40" fill="var(--pink)"/><rect x="320" y="80" width="40" height="40" fill="var(--pink)"/>
+            <rect x="360" y="80" width="40" height="40" fill="var(--pink)" opacity="0.6"/>
+            <rect x="80" y="120" width="40" height="40" fill="var(--pink)" opacity="0.3"/><rect x="120" y="120" width="40" height="40" fill="var(--pink)" opacity="0.6"/>
+            <rect x="160" y="120" width="40" height="40" fill="var(--pink)"/><rect x="200" y="120" width="40" height="40" fill="#E9E8E8"/>
+            <rect x="240" y="120" width="40" height="40" fill="var(--pink)"/><rect x="280" y="120" width="40" height="40" fill="#E9E8E8"/>
+            <rect x="320" y="120" width="40" height="40" fill="var(--pink)"/><rect x="360" y="120" width="40" height="40" fill="var(--pink)"/>
+            <rect x="40" y="160" width="40" height="40" fill="var(--pink)" opacity="0.2"/><rect x="80" y="160" width="40" height="40" fill="var(--pink)" opacity="0.5"/>
+            <rect x="120" y="160" width="40" height="40" fill="var(--pink)"/><rect x="160" y="160" width="40" height="40" fill="var(--pink)"/>
+            <rect x="200" y="160" width="40" height="40" fill="var(--pink)"/><rect x="240" y="160" width="40" height="40" fill="var(--pink)"/>
+            <rect x="280" y="160" width="40" height="40" fill="var(--pink)"/><rect x="320" y="160" width="40" height="40" fill="var(--pink)" opacity="0.7"/>
+            <rect x="0" y="200" width="40" height="40" fill="var(--pink)" opacity="0.1"/><rect x="40" y="200" width="40" height="40" fill="var(--pink)" opacity="0.3"/>
+            <rect x="80" y="200" width="40" height="40" fill="var(--pink)" opacity="0.6"/><rect x="120" y="200" width="40" height="40" fill="var(--pink)"/>
+            <rect x="160" y="200" width="40" height="40" fill="var(--pink)"/><rect x="200" y="200" width="40" height="40" fill="#E9E8E8"/>
+            <rect x="240" y="200" width="40" height="40" fill="var(--pink)" opacity="0.8"/><rect x="280" y="200" width="40" height="40" fill="var(--pink)" opacity="0.4"/>
+            <rect x="40" y="240" width="40" height="40" fill="var(--pink)" opacity="0.1"/><rect x="80" y="240" width="40" height="40" fill="var(--pink)" opacity="0.3"/>
+            <rect x="120" y="240" width="40" height="40" fill="var(--pink)" opacity="0.5"/><rect x="160" y="240" width="40" height="40" fill="var(--pink)" opacity="0.7"/>
+            <rect x="200" y="240" width="40" height="40" fill="var(--pink)" opacity="0.4"/>
+            <rect x="80" y="280" width="40" height="40" fill="var(--pink)" opacity="0.1"/><rect x="120" y="280" width="40" height="40" fill="var(--pink)" opacity="0.2"/>
+            <rect x="160" y="280" width="40" height="40" fill="var(--pink)" opacity="0.3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== INFO CARDS (2 columns) ===== -->
+    <div class="container">
+      <div class="info-cards-row">
+        <div class="info-card">
+          <div class="info-card__container">
+            <div class="info-card__text">
+              <h3>Advancing open research and talent</h3>
+              <p>Our community of faculty researchers and fellows advances cutting-edge research, from fundamental machine learning and safety intelligence to applied distributed systems. Through labs, fellowships, and internships, we enable researchers driving innovation worldwide.</p>
+            </div>
+            <div class="info-card__button">
+              <a href="fellowship.html">Learn more</a>
+            </div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card__container info-card__container--alt">
+            <div class="info-card__text">
+              <h3>Accelerating research adoption for systems</h3>
+              <p>Georbit turns breakthrough research into production-ready systems. We accelerate adoption through open-source frameworks, practical engineering tools, and ecosystem connections spanning 4 faculty laboratories and multiple research domains.</p>
+            </div>
+            <div class="info-card__button">
+              <a href="research.html">Learn more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== STATS ===== -->
+    <div class="container" id="impact">
+      <div style="margin-bottom: 40px;">
+        <h2 style="font-family: var(--font-heading); font-size: clamp(30px,3.5vw,46px); font-weight: 700; line-height: 1; margin-bottom: 16px;">Remarkable progress, measurable impact</h2>
+        <p style="max-width: 700px;">Georbit connects faculty researchers with real-world challenges to advance breakthrough discoveries and verifiable scientific systems.</p>
+      </div>
+      <div class="statistics-grid__grid">
+        <div class="statistics-grid__grid-item">
+          <div class="statistics-grid__title" data-target="100" data-suffix="%">0%</div>
+          <div class="statistics-grid__description">open-source code public on GitHub under MIT/Apache-2.0</div>
+        </div>
+        <div class="statistics-grid__grid-item">
+          <div class="statistics-grid__title" data-target="4" data-suffix="">0</div>
+          <div class="statistics-grid__description">faculty research laboratories across text mining, cryptography, networks &amp; healthtech</div>
+        </div>
+        <div class="statistics-grid__grid-item">
+          <div class="statistics-grid__title" data-target="25" data-suffix="+">0+</div>
+          <div class="statistics-grid__description">publications &amp; patents in peer-reviewed literature &amp; USPTO patents</div>
+        </div>
+        <div class="statistics-grid__grid-item">
+          <div class="statistics-grid__title" data-target="10" data-suffix="+">0+</div>
+          <div class="statistics-grid__description">team members &amp; faculty &mdash; professors, researchers &amp; software leads</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== CALLOUT (Meet our researchers) ===== -->
+    <div class="container" id="about">
+      <div class="callout">
+        <div class="callout__container">
+          <div class="callout__pixels">
+            <svg width="300" height="300" viewBox="0 0 300 300" fill="none"><rect x="250" y="0" width="50" height="50" fill="white"/><rect x="200" y="50" width="50" height="50" fill="white"/><rect x="250" y="50" width="50" height="50" fill="white"/><rect x="150" y="100" width="50" height="50" fill="white"/><rect x="200" y="100" width="50" height="50" fill="white"/><rect x="250" y="100" width="50" height="50" fill="white" opacity="0.5"/><rect x="100" y="150" width="50" height="50" fill="white" opacity="0.7"/><rect x="150" y="150" width="50" height="50" fill="white"/><rect x="200" y="150" width="50" height="50" fill="white" opacity="0.5"/></svg>
+          </div>
+          <div class="callout__text">
+            <h2>Meet our researchers</h2>
+            <p>Our community of faculty researchers and fellows advances cutting-edge research, from fundamental machine learning and safety intelligence to applied cryptographic systems and distributed computing. Through labs, fellowships, and mentorship, we enable researchers driving innovation worldwide.</p>
+            <div class="callout__button">
+              <a href="about.html#faculty">Our research team</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== GALLERY (Partners / Faculty Labs) ===== -->
+    <div class="container" id="labs">
+      <div class="gallery">
+        <div class="gallery__header">
+          <h2>Building the future of open science together</h2>
+          <p>Georbit's faculty laboratories connect cutting-edge discoveries with real-world applications, driving innovation while ensuring research development is done openly and verifiably.</p>
+        </div>
+        <div class="gallery__grid">
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">LAB-TA<br>Prof. Tanvir Ahmad</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">LAB-MA<br>Prof. Musheer Ahmad</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">LAB-AM<br>Prof. Mohammad Amjad</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">LAB-SG<br>Sachin Gaur</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">Text Mining &amp; Graph Mining</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">Cryptographic Systems</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">Wireless Networks &amp; IoT</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">Applied AI &amp; Deep-Tech</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">NLP Pipelines</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">Chaos Cryptography</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">Cloud Security</span></a>
+          <a href="publications.html" class="gallery__item"><span class="gallery__item-text">USPTO Patents</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">Big Data Analytics</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">MANETs</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">S-Box Design</span></a>
+          <a href="research.html" class="gallery__item"><span class="gallery__item-text">ex-CERN Research</span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PIXELS + HEADING (From research to results) ===== -->
+    <div class="container">
+      <div class="blocks-pixels blocks-pixels--left">
+        <div class="blocks-pixels__content">
+          <h2>From research to results</h2>
+          <p>Technical papers, preprints, and verifiable research implementations from Georbit's laboratories &mdash; every system is open-source with code on GitHub.</p>
+        </div>
+        <div class="blocks-pixels__pixels">
+          <svg width="350" height="280" viewBox="0 0 350 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="40" height="40" fill="var(--pink)"/><rect x="40" y="0" width="40" height="40" fill="var(--pink)" opacity="0.6"/>
+            <rect x="0" y="40" width="40" height="40" fill="var(--pink)"/><rect x="40" y="40" width="40" height="40" fill="var(--pink)"/>
+            <rect x="80" y="40" width="40" height="40" fill="var(--pink)" opacity="0.4"/>
+            <rect x="0" y="80" width="40" height="40" fill="var(--pink)"/><rect x="40" y="80" width="40" height="40" fill="var(--pink)"/>
+            <rect x="80" y="80" width="40" height="40" fill="var(--pink)"/><rect x="120" y="80" width="40" height="40" fill="var(--pink)" opacity="0.6"/>
+            <rect x="0" y="120" width="40" height="40" fill="#E9E8E8"/><rect x="40" y="120" width="40" height="40" fill="var(--pink)"/>
+            <rect x="80" y="120" width="40" height="40" fill="var(--pink)"/><rect x="120" y="120" width="40" height="40" fill="var(--pink)"/>
+            <rect x="160" y="120" width="40" height="40" fill="var(--pink)" opacity="0.4"/>
+            <rect x="40" y="160" width="40" height="40" fill="var(--pink)" opacity="0.5"/><rect x="80" y="160" width="40" height="40" fill="var(--pink)"/>
+            <rect x="120" y="160" width="40" height="40" fill="var(--pink)"/><rect x="160" y="160" width="40" height="40" fill="var(--pink)" opacity="0.7"/>
+            <rect x="80" y="200" width="40" height="40" fill="var(--pink)" opacity="0.3"/><rect x="120" y="200" width="40" height="40" fill="var(--pink)" opacity="0.5"/>
+            <rect x="160" y="200" width="40" height="40" fill="var(--pink)" opacity="0.3"/>
+            <rect x="120" y="240" width="40" height="40" fill="var(--pink)" opacity="0.2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CASE STUDIES (Research Carousel) ===== -->
+    <div id="publications">
+      <div class="hc-wrap">
+        <div class="hc-track" id="hcTrack">
+
+          <a href="https://github.com/Ayaan-Saifi-1/Ascension" target="_blank" rel="noopener" class="hc-card">
+            <div class="hc-bg" style="background: linear-gradient(135deg, #1a1040 0%, #2d1b69 50%, #0f1a2e 100%);"></div>
+            <div class="hc-overlay"></div>
+            <div class="hc-badge"><span class="hc-badge-dot"></span> NLP</div>
+            <div class="hc-content">
+              <div class="hc-lab">LAB-TA</div>
+              <div class="hc-title">ASCENSION: Multi-Stage Barrier Extraction for Industrial Safety Intelligence</div>
+              <div class="hc-meta"><span>2024</span><span>&middot;</span><span>SafetyBERT</span></div>
+            </div>
+          </a>
+
+          <a href="https://github.com/Project-zeb/RESQ" target="_blank" rel="noopener" class="hc-card">
+            <div class="hc-bg" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);"></div>
+            <div class="hc-overlay"></div>
+            <div class="hc-badge"><span class="hc-badge-dot"></span> AI</div>
+            <div class="hc-content">
+              <div class="hc-lab">LAB-TA</div>
+              <div class="hc-title">RESQ: Multi-Hazard Disaster Risk Modeling & Prediction</div>
+              <div class="hc-meta"><span>2024</span><span>&middot;</span><span>Deep Learning</span></div>
+            </div>
+          </a>
+
+          <a href="https://github.com/Ayaan-Saifi-1/law-hacathon" target="_blank" rel="noopener" class="hc-card">
+            <div class="hc-bg" style="background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #1a2a6c 100%);"></div>
+            <div class="hc-overlay"></div>
+            <div class="hc-badge"><span class="hc-badge-dot"></span> Speech</div>
+            <div class="hc-content">
+              <div class="hc-lab">LAB-TA</div>
+              <div class="hc-title">Deep Learning Courtroom Stenography with Speaker Attribution</div>
+              <div class="hc-meta"><span>2024</span><span>&middot;</span><span>Legal Tech</span></div>
+            </div>
+          </a>
+
+          <a href="publications.html" class="hc-card">
+            <div class="hc-bg" style="background: linear-gradient(135deg, #2d1b4e 0%, #4a1942 50%, #1a0a2e 100%);"></div>
+            <div class="hc-overlay"></div>
+            <div class="hc-badge"><span class="hc-badge-dot"></span> Crypto</div>
+            <div class="hc-content">
+              <div class="hc-lab">LAB-MA</div>
+              <div class="hc-title">Chaos-Based S-Box Construction for Multimedia Encryption</div>
+              <div class="hc-meta"><span>2024</span><span>&middot;</span><span>Chaotic Systems</span></div>
+            </div>
+          </a>
+
+          <a href="research.html" class="hc-card">
+            <div class="hc-bg" style="background: linear-gradient(135deg, #0c2340 0%, #1b4332 50%, #0c2340 100%);"></div>
+            <div class="hc-overlay"></div>
+            <div class="hc-badge"><span class="hc-badge-dot"></span> Networks</div>
+            <div class="hc-content">
+              <div class="hc-lab">LAB-AM</div>
+              <div class="hc-title">Optimized Routing Protocol for Mobile Ad-Hoc Networks</div>
+              <div class="hc-meta"><span>2024</span><span>&middot;</span><span>MANETs</span></div>
+            </div>
+          </a>
+
+        </div>
+        <div class="hc-nav">
+          <button class="hc-btn" id="hcPrev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div id="hcDots"></div>
+          <button class="hc-btn" id="hcNext"><svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== EXPLORE MORE LINK ===== -->
+    <div class="container" style="margin-bottom: 20px;">
+      <a href="publications.html" style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 24px; font-weight: 700; color: var(--pink); transition: opacity 0.2s;">
+        Explore all publications
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="var(--pink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== NEWS & ANNOUNCEMENTS ===== -->
+    <div class="container">
+      <div class="news-section">
+        <div class="news-component">
+        <div class="news-layout">
+
+          <!-- Left column: Featured + Trending -->
+          <div class="news-left">
+            <!-- Featured article -->
+            <div class="news-featured">
+              <div class="news-featured__bg" style="background-image: url('assets/robot.png');"></div>
+              <div class="news-featured__overlay"></div>
+              <div class="news-featured__badge">Hot Now</div>
+              <div class="news-featured__content">
+                <div class="news-featured__title">Georbit Launches New AI Research Lab</div>
+                <div class="news-featured__desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Egestas dui id ornare...</div>
+              </div>
+            </div>
+
+            <!-- Trending Now -->
+            <div class="news-trending-section">
+              <div class="news-trending-label"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M23 6l-9.5 9.5-5-5L1 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 6h6v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Trending Now</div>
+              <div class="news-trending-row">
+                <a href="blog.html" class="news-trending-item">
+                  <div class="news-trending-item__img" style="background: linear-gradient(135deg, #2a0505 0%, #4a1010 40%, #1a0808 100%); box-shadow: inset 0 0 60px rgba(200,30,30,0.15);"></div>
+                  <div class="news-trending-item__title">Georbit Expands GPU Compute Infrastructure</div>
+                </a>
+                <a href="blog.html" class="news-trending-item">
+                  <div class="news-trending-item__img" style="background: linear-gradient(135deg, #051a2a 0%, #0a3050 40%, #082845 100%); box-shadow: inset 0 0 60px rgba(30,100,200,0.15);"></div>
+                  <div class="news-trending-item__title">AI for Disaster Risk Prediction and Response</div>
+                </a>
+                <a href="blog.html" class="news-trending-item">
+                  <div class="news-trending-item__img" style="background: linear-gradient(135deg, #0a0520 0%, #1a0a35 40%, #0d0828 100%); box-shadow: inset 0 0 60px rgba(100,30,200,0.15);"></div>
+                  <div class="news-trending-item__title">AI Foundation Model for Geospatial Intelligence</div>
+                </a>
+              </div>
+
+              <div class="news-pagination">
+                <button class="news-pagination__btn">&lsaquo;</button>
+                <button class="news-pagination__num news-pagination__num--active">1</button>
+                <button class="news-pagination__num">2</button>
+                <button class="news-pagination__num">3</button>
+                <button class="news-pagination__btn">&rsaquo;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right sidebar: Announcements -->
+          <div class="news-sidebar">
+            <div class="news-sidebar__label"><svg viewBox="0 0 24 24" fill="none"><path d="M21 10.5c0 1.5-.5 2.5-1.5 3.5L12 21l-2-2 7.5-7c.7-.7 1-1.5 1-2.5 0-2-1.5-3.5-3.5-3.5" stroke="var(--pink)" stroke-width="0"/><path d="M2 10l1-1 3 3v6h2v-6l3-3 6-3v14l-6-3" fill="var(--pink)"/><path d="M16 8v8" stroke="var(--pink)" stroke-width="2" stroke-linecap="round"/><path d="M19 9v6" stroke="var(--pink)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><path d="M21 10v4" stroke="var(--pink)" stroke-width="1" stroke-linecap="round" opacity="0.3"/></svg> Announcements</div>
+
+            <a href="blog.html" class="news-sidebar__item">
+              <div class="news-sidebar__thumb" style="background: linear-gradient(135deg, #2a1040 0%, #3a1555 50%, #1a0d30 100%); box-shadow: inset 0 0 30px rgba(150,30,200,0.1);"></div>
+              <div class="news-sidebar__info">
+                <div class="news-sidebar__title">Fellowship Applications for Spring 2027 Now Open</div>
+                <div class="news-sidebar__date"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Nov 17, 2026</div>
+              </div>
+            </a>
+
+            <a href="blog.html" class="news-sidebar__item">
+              <div class="news-sidebar__thumb" style="background: linear-gradient(135deg, #1a0808 0%, #2a0a0a 50%, #300a0a 100%); box-shadow: inset 0 0 30px rgba(200,30,30,0.1);"></div>
+              <div class="news-sidebar__info">
+                <div class="news-sidebar__title">New GPU Compute Quota Available for Lab Projects</div>
+                <div class="news-sidebar__date"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Nov 15, 2026</div>
+              </div>
+            </a>
+
+            <a href="blog.html" class="news-sidebar__item">
+              <div class="news-sidebar__thumb" style="background: linear-gradient(135deg, #0a1520 0%, #0d2030 50%, #152535 100%); box-shadow: inset 0 0 30px rgba(30,100,180,0.1);"></div>
+              <div class="news-sidebar__info">
+                <div class="news-sidebar__title">Workshop on Foundation Models &ndash; Registration Open</div>
+                <div class="news-sidebar__date"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Nov 14, 2026</div>
+              </div>
+            </a>
+
+            <a href="blog.html" class="news-sidebar__item">
+              <div class="news-sidebar__thumb" style="background: linear-gradient(135deg, #1a1a08 0%, #28250a 50%, #201a05 100%); box-shadow: inset 0 0 30px rgba(200,180,30,0.08);"></div>
+              <div class="news-sidebar__info">
+                <div class="news-sidebar__title">Georbit Signs MoU for Collaborative Research</div>
+                <div class="news-sidebar__date"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Nov 12, 2026</div>
+              </div>
+            </a>
+          </div>
+
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+
+    <!-- ===== SIGNUP / NEWSLETTER ===== -->
+    <div class="container" id="fellowship">
+      <div class="signup-section">
+        <div class="signup-section__inner">
+          <div class="signup-section__text">
+            <h2>Join our research community</h2>
+            <p>Whether you want to co-author preprints with us or conduct your research fellowship under our lab mentorship, we offer rolling cohort applications for researchers and fellows worldwide.</p>
+          </div>
+          <form class="signup-form">
+            <div class="form-row">
+              <div><label>First Name<span>*</span></label><input type="text" required></div>
+              <div><label>Last Name<span>*</span></label><input type="text" required></div>
+            </div>
+            <div><label>Email<span>*</span></label><input type="email" required></div>
+            <div>
+              <label>Current Status<span>*</span></label>
+              <select required>
+                <option value="">Select...</option>
+                <option>A student or AI researcher</option>
+                <option>A working professional</option>
+                <option>Graduate / Undergraduate Student</option>
+                <option>Postdoctoral Scholar</option>
+                <option>Academic Faculty</option>
+              </select>
+            </div>
+            <button type="submit">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="wp-block-spacer"></div>
+    </div><!-- .main-content -->
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4>Research &amp; Labs</h4>
+          <a href="research.html">Core Research Areas</a>
+          <a href="about.html#faculty">Research Team</a>
+          <a href="publications.html">Publications &amp; Papers</a>
+          <a href="research.html">Faculty Laboratories</a>
+        </div>
+        <div class="footer__col">
+          <h4>Fellowships</h4>
+          <a href="fellowship.html">Visiting Research Fellowship</a>
+          <a href="fellowship.html">Research Internship</a>
+          <a href="fellowship.html">Joint Authorship Program</a>
+          <a href="fellowship.html">GPU Compute Allocations</a>
+        </div>
+        <div class="footer__col">
+          <h4>About</h4>
+          <a href="about.html#team">Team &amp; Leadership</a>
+          <a href="contact.html">Contact</a>
+          <a href="blog.html">Media</a>
+          <a href="blog.html">News</a>
+        </div>
+      </div>
+      <div class="theme-picker">
+        <span class="theme-picker__label">Theme</span>
+        <span class="theme-picker__dot" data-color="#DB2777" style="background:#DB2777" title="Rose"></span>
+        <span class="theme-picker__dot active" data-color="#7C3AED" style="background:#7C3AED" title="Purple"></span>
+        <span class="theme-picker__dot" data-color="#2563EB" style="background:#2563EB" title="Royal Blue"></span>
+        <span class="theme-picker__dot" data-color="#0D9488" style="background:#0D9488" title="Teal"></span>
+        <span class="theme-picker__dot" data-color="#F97316" style="background:#F97316" title="Orange"></span>
+        <span class="theme-picker__dot" data-color="#16A34A" style="background:#16A34A" title="Emerald"></span>
+        <span class="theme-picker__dot" data-color="#4F46E5" style="background:#4F46E5" title="Indigo"></span>
+        <span class="theme-picker__dot" data-color="#DC2626" style="background:#DC2626" title="Crimson"></span>
+        <span class="theme-picker__dot" data-color="#06B6D4" style="background:#06B6D4" title="Cyan"></span>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__bottom-text">
+          &copy; 2026 Generalized Explorations &amp; Opportunities for Research and Breakthroughs in Intelligent Technologies (Georbit) &middot; CC BY 4.0 &middot; Code under MIT
+        </div>
+        <div class="footer__social">
+          <a class="footer-linkedin" href="https://www.linkedin.com/company/georbit" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM8 18H5V9h3v9ZM6.5 7.73a1.74 1.74 0 1 1 0-3.47 1.74 1.74 0 0 1 0 3.47ZM19 18h-3v-4.4c0-1.05-.02-2.4-1.47-2.4-1.47 0-1.7 1.14-1.7 2.32V18h-3V9h2.88v1.23h.04c.4-.71 1.38-1.46 2.84-1.46 3.04 0 3.6 2 3.6 4.6V18Z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="footer-github" href="https://github.com/georbit-org" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.57-.29-5.28-1.28-5.28-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.71 5.4-5.29 5.69.42.36.78 1.06.78 2.14v3.2c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  var dots = document.querySelectorAll('.theme-picker__dot');
+  var saved = localStorage.getItem('georbit-theme');
+  if (saved && ['#780606','#4A0404','#58111A','#E32227','#EEB6B5','#E11D48'].indexOf(saved.toUpperCase()) !== -1) { localStorage.removeItem('georbit-theme'); saved = null; }
+  if (saved) {
+    document.documentElement.style.setProperty('--pink', saved);
+    document.documentElement.style.setProperty('--pink-dark', 'color-mix(in srgb, ' + saved + ', #000 24%)');
+    dots.forEach(function(d){ d.classList.toggle('active', d.dataset.color === saved); });
+  }
+  dots.forEach(function(dot){
+    dot.addEventListener('click', function(){
+      var c = dot.dataset.color;
+      document.documentElement.style.setProperty('--pink', c);
+      document.documentElement.style.setProperty('--pink-dark', 'color-mix(in srgb, ' + c + ', #000 24%)');
+      dots.forEach(function(d){ d.classList.remove('active'); });
+      dot.classList.add('active');
+      try { localStorage.setItem('georbit-theme', c); } catch(e){}
+    });
+  });
+  window.addEventListener('storage', function(event){
+    if (event.key !== 'georbit-theme' || !event.newValue) return;
+    document.documentElement.style.setProperty('--pink', event.newValue);
+    document.documentElement.style.setProperty('--pink-dark', 'color-mix(in srgb, ' + event.newValue + ', #000 24%)');
+    dots.forEach(function(d){ d.classList.toggle('active', d.dataset.color === event.newValue); });
+  });
+})();
+(function(){
+  var nums = document.querySelectorAll('.statistics-grid__title[data-target]');
+  var animated = new Set();
+  function animateNum(el){
+    var target = parseInt(el.dataset.target);
+    var suffix = el.dataset.suffix || '';
+    var duration = 1600;
+    var start = performance.now();
+    function tick(now){
+      var p = Math.min((now - start) / duration, 1);
+      var ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(ease * target) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && !animated.has(e.target)){
+        animated.add(e.target);
+        animateNum(e.target);
+      }
+    });
+  }, {threshold: 0.3});
+  nums.forEach(function(n){ obs.observe(n); });
+})();
+(function(){
+  var quotes = [
+    "Exploring the frontiers of AI, Computing, and Emerging Technologies",
+    "Where open research meets real-world impact",
+    "Faculty-led labs. Open-source code. Peer-reviewed results.",
+    "From peer-reviewed papers to production-grade systems",
+    "Advancing autonomous intelligence through open science"
+  ];
+  var el = document.getElementById("typed-line");
+  var qi = 0, ci = 0, deleting = false, pause = 0;
+  var typeSpeed = 55, deleteSpeed = 30, holdTime = 3000, pauseBetween = 600;
+
+  function tick() {
+    var q = quotes[qi];
+    if (pause > 0) { pause -= 16; requestAnimationFrame(tick); return; }
+    if (!deleting) {
+      ci++;
+      el.textContent = q.slice(0, ci);
+      if (ci >= q.length) { pause = holdTime; deleting = true; }
+      else { setTimeout(tick, typeSpeed + Math.random() * 40); return; }
+    } else {
+      ci--;
+      el.textContent = q.slice(0, ci);
+      if (ci <= 0) { deleting = false; qi = (qi + 1) % quotes.length; pause = pauseBetween; }
+      else { setTimeout(tick, deleteSpeed); return; }
+    }
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+(function(){
+  "use strict";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var _mob = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && screen.width < 900);
+  var progress = 0;
+
+  var canvas=document.getElementById("scene");
+  var renderer;
+  try{ renderer=new THREE.WebGLRenderer({canvas:canvas, antialias:true}); }
+  catch(err){ document.getElementById("loader-space").classList.add("done"); return; }
+  var FOGCOL=0x000000;
+  renderer.setClearColor(FOGCOL,1);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, _mob?1.5:2));
+  if(THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace;
+  if(THREE.ACESFilmicToneMapping){ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1; }
+
+  canvas.addEventListener("webglcontextlost", function(e){ e.preventDefault(); }, false);
+  canvas.addEventListener("webglcontextrestored", function(){ renderer.setSize(window.innerWidth, window.innerHeight, false); composer.setSize(window.innerWidth, window.innerHeight); }, false);
+
+  var scene=new THREE.Scene();
+  scene.background=new THREE.Color(FOGCOL);
+  scene.fog=new THREE.FogExp2(FOGCOL, 0.0016);
+  var camera=new THREE.PerspectiveCamera(64, 1, 0.1, 2200);
+
+  scene.add(new THREE.AmbientLight(0x33445f, 0.32));
+  var sunLight=new THREE.DirectionalLight(0xfff7f0, 3.0); sunLight.position.set(-0.6,0.32,0.72); scene.add(sunLight);
+
+  var composer=new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene,camera));
+  var bloom=new UnrealBloomPass(new THREE.Vector2(window.innerWidth,window.innerHeight), 0.26, 0.35, 0.94);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  function rng(s){ return function(){ s|=0; s=s+0x6D2B79F5|0; var t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+  function softSprite(stops){ var c=document.createElement("canvas"); c.width=c.height=128; var x=c.getContext("2d");
+    var g=x.createRadialGradient(64,64,0,64,64,64); stops.forEach(function(s){ g.addColorStop(s[0],s[1]); });
+    x.fillStyle=g; x.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); }
+
+  function clamp01(x){ return x<0?0:x>1?1:x; }
+  function lerpC(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+  function noiseField(seed){ var rand=rng(seed), G=256, g=new Float32Array(G*G), i;
+    for(i=0;i<G*G;i++) g[i]=rand();
+    function at(x,y){ x=((x%G)+G)%G; y=((y%G)+G)%G; return g[y*G+x]; }
+    function sm(x,y){ var x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0,
+      a=at(x0,y0),b=at(x0+1,y0),c=at(x0,y0+1),d=at(x0+1,y0+1),u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
+      return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v; }
+    return function(x,y,oct){ var amp=1,s=0,n=0,o; for(o=0;o<(oct||5);o++){ s+=amp*sm(x,y); n+=amp; amp*=0.5; x*=2; y*=2; } return s/n; };
+  }
+  function lerpRamp(arr,t){ t=clamp01(t)*(arr.length-1); var i=Math.floor(t); return lerpC(arr[i],arr[Math.min(i+1,arr.length-1)],t-i); }
+  function buildMaps(W,H,hf,cf,ns,ef){
+    var ht=new Float32Array(W*H), x, y;
+    for(y=0;y<H;y++) for(x=0;x<W;x++) ht[y*W+x]=hf(x/W, y/H);
+    function hAt(xx,yy){ xx=((xx%W)+W)%W; if(yy<0)yy=0; if(yy>=H)yy=H-1; return ht[yy*W+xx]; }
+    var cC=document.createElement("canvas"); cC.width=W; cC.height=H; var ccx=cC.getContext("2d"), cimg=ccx.createImageData(W,H), cd=cimg.data;
+    var nC=document.createElement("canvas"); nC.width=W; nC.height=H; var ncx=nC.getContext("2d"), nimg=ncx.createImageData(W,H), nd=nimg.data;
+    var eC,ecx,eimg,ed; if(ef){ eC=document.createElement("canvas"); eC.width=W; eC.height=H; ecx=eC.getContext("2d"); eimg=ecx.createImageData(W,H); ed=eimg.data; }
+    for(y=0;y<H;y++) for(x=0;x<W;x++){ var idx=(y*W+x)*4, e=ht[y*W+x], rgb=cf(e, x/W, y/H), av=(rgb[0]+rgb[1]+rgb[2])/3, S=1.3;
+      cd[idx]=Math.max(0,Math.min(255,av+(rgb[0]-av)*S)); cd[idx+1]=Math.max(0,Math.min(255,av+(rgb[1]-av)*S)); cd[idx+2]=Math.max(0,Math.min(255,av+(rgb[2]-av)*S)); cd[idx+3]=255;
+      var dx=(hAt(x-1,y)-hAt(x+1,y))*ns, dy=(hAt(x,y-1)-hAt(x,y+1))*ns, dz=1.0, L=Math.sqrt(dx*dx+dy*dy+dz*dz);
+      nd[idx]=(dx/L*0.5+0.5)*255; nd[idx+1]=(dy/L*0.5+0.5)*255; nd[idx+2]=(dz/L*0.5+0.5)*255; nd[idx+3]=255;
+      if(ef){ var em=ef(e); ed[idx]=em[0]; ed[idx+1]=em[1]; ed[idx+2]=em[2]; ed[idx+3]=255; } }
+    ccx.putImageData(cimg,0,0); ncx.putImageData(nimg,0,0);
+    var mt=new THREE.CanvasTexture(cC); if(THREE.SRGBColorSpace)mt.colorSpace=THREE.SRGBColorSpace; mt._gen=true;
+    var nt=new THREE.CanvasTexture(nC); nt._gen=true;
+    var et=null; if(ef){ ecx.putImageData(eimg,0,0); et=new THREE.CanvasTexture(eC); if(THREE.SRGBColorSpace)et.colorSpace=THREE.SRGBColorSpace; et._gen=true; }
+    return {map:mt, normal:nt, emissive:et};
+  }
+  var BIOMES=[
+    {air:1,water:0.52,land:[[198,182,132],[70,108,54],[112,96,74],[236,239,246]],ocean:[[16,40,88],[40,96,150]],ice:1},
+    {air:1,water:0.60,land:[[150,150,120],[90,120,80],[120,130,100]],ocean:[[12,44,96],[42,108,165]],ice:1},
+    {air:1,water:0.44,land:[[120,140,66],[40,96,44],[26,70,32],[170,185,110]],ocean:[[20,60,78],[40,110,118]],ice:0},
+    {air:1,water:null,land:[[120,70,38],[180,120,66],[214,176,120],[236,214,170]],ice:0},
+    {air:0,water:null,land:[[92,46,30],[150,82,52],[194,132,96],[214,190,170]],ice:1},
+    {air:1,water:null,land:[[150,180,210],[200,220,235],[235,243,250],[255,255,255]],ice:1},
+    {air:0,water:null,land:[[120,124,110],[150,156,150],[210,214,220],[245,247,250]],ice:1},
+    {air:1,water:0.5,land:[[120,140,40],[168,180,56],[200,205,96]],ocean:[[70,96,28],[120,150,48]],ice:0},
+    {air:0,water:null,land:[[18,18,22],[48,46,50],[92,88,94],[150,145,152]],ice:0},
+    {air:1,water:0.5,land:[[96,54,120],[150,78,160],[200,130,210]],ocean:[[52,30,82],[104,58,150]],ice:0},
+    {air:0,water:null,land:[[28,24,24],[60,48,44],[96,80,72],[150,130,120]],lava:0.34},
+    {air:0,water:null,land:[[42,20,12],[74,36,18],[120,62,28]],lava:0.62}
+  ];
+  function genSurface(seed){
+    var R=rng(seed+7), b=BIOMES[(R()*BIOMES.length)|0], nz=noiseField(seed), nz2=noiseField(seed+99);
+    var hf=function(u,v){ var w=nz2(u*3,v*3,4)*0.5; return nz(u*6+w, v*6+w, 6); };
+    var cf=function(e,u,v){ var lat=Math.abs(v-0.5)*2;
+      if(b.water!=null && e<b.water){ var d=(b.water-e)/b.water, c=lerpRamp(b.ocean,1-d); if(b.ice&&lat>0.9)c=lerpC(c,[225,233,240],0.55); return c; }
+      var l=b.water!=null?(e-b.water)/(1-b.water):e, c2=lerpRamp(b.land,l);
+      if(b.ice&&lat>0.8)c2=lerpC(c2,[238,241,247],clamp01((lat-0.8)/0.2)); return c2; };
+    var ef=b.lava!=null?function(e){ var g=clamp01((b.lava-e)/b.lava); g*=g; return [g*255,g*95,g*20]; }:null;
+    var s=buildMaps(384,192,hf,cf,3.0,ef); s.air=b.air; return s;
+  }
+  function genGas(seed){
+    var R=rng(seed+3), nz=noiseField(seed), nz2=noiseField(seed+5),
+      pals=[ [[201,160,106],[216,185,138],[169,127,82],[229,210,173]], [[70,110,180],[120,160,215],[48,78,140],[180,205,235]], [[60,135,120],[120,180,150],[36,98,88],[170,210,190]], [[180,88,70],[214,140,112],[136,58,48],[232,192,172]], [[150,150,166],[192,192,206],[108,108,126],[222,222,232]], [[150,110,180],[190,150,215],[110,70,140]] ],
+      pal=pals[(R()*pals.length)|0], bands=5+((R()*5)|0);
+    var hf=function(u,v){ var tw=nz2(u*2,v*7,5)*0.14, band=Math.sin((v+tw)*Math.PI*bands)*0.5+0.5, fine=nz(u*2,v*22,4); return clamp01(band*0.72+fine*0.28); };
+    var s=buildMaps(384,192,hf,function(e){ return lerpRamp(pal,e); },1.2); s.air=1; return s;
+  }
+  function genClouds(seed){ var W=384,H=192,nz=noiseField(seed),c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),img=x.createImageData(W,H),d=img.data;
+    for(var yy=0;yy<H;yy++)for(var xx=0;xx<W;xx++){ var e=nz(xx/W*5,yy/H*5,5), lat=Math.abs(yy/H-0.5)*2, a=clamp01((e-0.52)/0.3)*(1-lat*0.25), idx=(yy*W+xx)*4;
+      d[idx]=d[idx+1]=d[idx+2]=255; d[idx+3]=a*255; }
+    x.putImageData(img,0,0); var _t=new THREE.CanvasTexture(c); _t._gen=true; return _t; }
+  function genRock(seed){ var nz=noiseField(seed), nz2=noiseField(seed+51),
+    hf=function(u,v){ var w=nz2(u*3,v*3,4)*0.5; return nz(u*7+w, v*7+w, 6); },
+    pal=[[52,46,40],[92,82,72],[128,116,102],[158,148,136]];
+    return buildMaps(256,128,hf,function(e){ return lerpRamp(pal,e); }, 4.2); }
+
+  var POOL={earth:[],rock:[],moon:[],gas:[],cloud:[],ast:[]};
+  function makeAstGeo(seed){ var geo=new THREE.IcosahedronGeometry(1,3), nz=noiseField(seed), p=geo.attributes.position, v;
+    for(v=0;v<p.count;v++){ var x=p.getX(v),y=p.getY(v),z=p.getZ(v), d=1+(nz((x*0.5+0.5)*3,(y*0.5+0.5)*3+z*0.3,4)-0.5)*0.85; p.setXYZ(v,x*d,y*d,z*d); }
+    geo.computeVertexNormals(); geo.userData.pooled=true; return geo; }
+  (function pregen(){ for(var i=0;i<6;i++) POOL.ast.push(makeAstGeo(7000+i*31)); })();
+  function pick(arr,rand){ return arr[(rand()*arr.length)|0]; }
+  var uid=1;
+
+  var SPH=new THREE.SphereGeometry(1,48,32); SPH.userData.pooled=true;
+  var V2=function(a){ return new THREE.Vector2(a,a); };
+
+  function atmosphere(color,scale,inten){
+    var m=new THREE.Mesh(SPH, new THREE.ShaderMaterial({
+      uniforms:{ c:{value:new THREE.Color(color)}, o:{value:inten} },
+      vertexShader:"varying vec3 vN;varying vec3 vE;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.0);vE=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}",
+      fragmentShader:"varying vec3 vN;varying vec3 vE;uniform vec3 c;uniform float o;void main(){float f=pow(1.0-max(dot(vN,vE),0.0),1.7);gl_FragColor=vec4(c,f*o);}",
+      transparent:true, blending:THREE.AdditiveBlending, side:THREE.BackSide, depthWrite:false }));
+    m.scale.setScalar(scale); return m;
+  }
+  function addRings(g,rand){ var ring=new THREE.Group(), cols=["#d8c7a0","#b9a079","#efe4c6","#a68f68","#cfd8e0"];
+    for(var k=0;k<62;k++){ var R=1.45+k*0.022*(1+rand()*0.3), pts=[]; for(var aa=0;aa<=96;aa++){ var t=aa/96*6.283; pts.push(new THREE.Vector3(Math.cos(t)*R,0,Math.sin(t)*R)); }
+      ring.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color:new THREE.Color(cols[(rand()*cols.length)|0]),transparent:true,opacity:0.06+rand()*0.17}))); }
+    ring.rotation.x=0.5+rand()*0.5; ring.rotation.z=(rand()-0.5)*0.5; g.add(ring); }
+
+  function bPlanet(rand){ var g=new THREE.Group(), s=genSurface(10000+(uid++)*7);
+    var mat=new THREE.MeshStandardMaterial({map:s.map,normalMap:s.normal,normalScale:V2(0.7),roughness:0.95,metalness:0});
+    if(s.emissive){ mat.emissiveMap=s.emissive; mat.emissive=new THREE.Color(0xffffff); mat.emissiveIntensity=0.45; }
+    g.add(new THREE.Mesh(SPH,mat));
+    if(s.air && rand()<0.5){ var cl=new THREE.Mesh(SPH,new THREE.MeshStandardMaterial({map:genClouds(30000+(uid++)*7),transparent:true,depthWrite:false,roughness:1})); cl.scale.setScalar(1.015); g.add(cl); }
+    g.userData={base:9+rand()*9, off:26}; return g; }
+
+  function bGasGiant(rand){ var g=new THREE.Group(), s=genGas(40000+(uid++)*7);
+    g.add(new THREE.Mesh(SPH,new THREE.MeshStandardMaterial({map:s.map,normalMap:s.normal,normalScale:V2(0.3),roughness:1,metalness:0})));
+    if(rand()<0.4) addRings(g,rand);
+    g.userData={base:14+rand()*9, off:24}; return g; }
+
+  function bMoon(rand){ var g=new THREE.Group(), s=genSurface(50000+(uid++)*7);
+    g.add(new THREE.Mesh(SPH,new THREE.MeshStandardMaterial({map:s.map,normalMap:s.normal,normalScale:V2(0.9),roughness:1,metalness:0})));
+    g.userData={base:4+rand()*3, off:30}; return g; }
+
+  function bStar(rand){ var g=new THREE.Group();
+    var cols=["#fff6e8","#ffd9a0","#ffb574","#cfe0ff","#ffffff","#ff9a6a"], col=cols[(rand()*cols.length)|0];
+    var core=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:col})); g.add(core);
+    var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(255,255,255,1)"],[0.16,col],[0.45,"rgba(140,90,45,.45)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.6}));
+    glow.scale.set(3.6,3.6,1); g.add(glow);
+    g.userData={base:3.5+rand()*2.5, off:24, star:true, glow:glow}; return g; }
+
+  var GSTAR=softSprite([[0,"rgba(255,255,255,1)"],[0.5,"rgba(255,255,255,.4)"],[1,"rgba(255,255,255,0)"]]);
+  function bGalaxy(rand){ var g=new THREE.Group(), arms=2+((rand()*2)|0), p=[], col=[], c1=new THREE.Color("#ffe9c6"), c2=new THREE.Color("#9fc0ff"), c3=new THREE.Color("#ff9a7a");
+    var _galN=_mob?1200:2600;
+    for(var i=0;i<_galN;i++){ var tt=Math.pow(rand(),0.7), arm=i%arms, ang=tt*5.2+arm*(6.283/arms)+(rand()-0.5)*(0.5+tt*0.35), r=0.25+tt*6, y=(rand()-0.5)*0.42*(1.2-tt);
+      p.push(Math.cos(ang)*r,y,Math.sin(ang)*r); var cc=tt<0.16? c1.clone() : c1.clone().lerp(rand()<0.12?c3:c2, Math.min(1,tt*1.1)); col.push(cc.r,cc.g,cc.b); }
+    var geo=new THREE.BufferGeometry(); geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var pts=new THREE.Points(geo,new THREE.PointsMaterial({vertexColors:true,size:0.085,sizeAttenuation:true,transparent:true,opacity:0.6,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR}));
+    pts.fog=false; pts.rotation.x=0.7+rand()*0.7; pts.rotation.z=(rand()-0.5)*0.6; g.add(pts);
+    var core=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(255,246,224,1)"],[0.22,"rgba(255,226,176,.85)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.5})); core.scale.set(2.2,2.2,1); core.material.fog=false; g.add(core);
+    var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(170,196,255,.4)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.2})); halo.scale.set(8,8,1); halo.material.fog=false; g.add(halo);
+    g.userData={base:17+rand()*16, off:12, galaxy:true}; return g; }
+
+  function genNebula(seed, ca, cb){
+    var W=256,H=256, nz=noiseField(seed), nz2=noiseField(seed+31), c=document.createElement("canvas"); c.width=W; c.height=H;
+    var x=c.getContext("2d"), img=x.createImageData(W,H), d=img.data, A=new THREE.Color(ca), B=new THREE.Color(cb), xx,yy;
+    for(yy=0;yy<H;yy++) for(xx=0;xx<W;xx++){ var u=xx/W, v=yy/H, warp=nz2(u*2,v*2,4)*0.7,
+      f=nz(u*4+warp, v*4+warp, 6), fil=Math.pow(clamp01((f-0.44)/0.32),1.5),
+      dx=u-0.5, dy=v-0.5, fall=clamp01(1-Math.sqrt(dx*dx+dy*dy)*2), a=fil*fall,
+      col=A.clone().lerp(B, clamp01(nz2(u*3,v*3,3))), idx=(yy*W+xx)*4;
+      d[idx]=col.r*255; d[idx+1]=col.g*255; d[idx+2]=col.b*255; d[idx+3]=a*255; }
+    x.putImageData(img,0,0); var t=new THREE.CanvasTexture(c); t._gen=true; return t;
+  }
+  function bNebula(rand){ var g=new THREE.Group();
+    var sets=[["#c0409a","#5a2a9a"],["#3a6fd0","#9040c0"],["#d0632f","#b03a6a"],["#2f9aa6","#6f7fd6"],["#b83a7a","#4a3a9a"]], pair=sets[(rand()*sets.length)|0];
+    for(var i=0;i<2;i++){ var tex=genNebula(80000+(uid++)*7, pair[0], pair[1]);
+      var m=new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.55+rand()*0.3}); m.fog=false;
+      var sp=new THREE.Sprite(m); sp.position.set((rand()*2-1)*0.5,(rand()*2-1)*0.5,(rand()*2-1)*0.3); sp.scale.setScalar(2.3+rand()*1.3); sp.material.rotation=rand()*6.28; g.add(sp); }
+    var sp2=[]; for(i=0;i<90;i++) sp2.push((rand()*2-1)*1.3,(rand()*2-1)*1.3,(rand()*2-1)*0.6);
+    var sg=new THREE.BufferGeometry(); sg.setAttribute("position",new THREE.Float32BufferAttribute(sp2,3));
+    var st=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:0.045,sizeAttenuation:true,transparent:true,opacity:0.7,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); st.fog=false; g.add(st);
+    g.userData={base:42+rand()*30, off:12, through:true}; return g; }
+
+  function bCluster(rand){ var g=new THREE.Group(), p=[], col=[], c1=new THREE.Color("#fff1d8"), c2=new THREE.Color("#ffd9a8");
+    for(var i=0;i<950;i++){ var rr=Math.pow(rand(),2.2)*5, th=rand()*6.283, ph=Math.acos(rand()*2-1);
+      p.push(rr*Math.sin(ph)*Math.cos(th), rr*Math.cos(ph), rr*Math.sin(ph)*Math.sin(th)); var cc=c1.clone().lerp(c2,rand()); col.push(cc.r,cc.g,cc.b); }
+    var geo=new THREE.BufferGeometry(); geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var pts=new THREE.Points(geo,new THREE.PointsMaterial({vertexColors:true,size:0.07,sizeAttenuation:true,transparent:true,opacity:0.6,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); pts.fog=false; g.add(pts);
+    g.userData={base:15+rand()*13, off:20, galaxy:true}; return g; }
+
+  function bAsteroids(rand){ var g=new THREE.Group(), s=genRock(60000+(uid++)*7);
+    for(var i=0;i<9;i++){ var m=new THREE.Mesh(pick(POOL.ast,rand), new THREE.MeshStandardMaterial({map:s.map,normalMap:s.normal,normalScale:V2(0.85),roughness:1,metalness:0,color:0x8a8580}));
+      m.position.set((rand()*2-1)*5,(rand()*2-1)*5,(rand()*2-1)*5); m.scale.setScalar(0.2+rand()*0.7); m.rotation.set(rand()*6,rand()*6,rand()*6); g.add(m); }
+    g.userData={base:1.8+rand()*0.9, off:26, spread:true}; return g; }
+
+  function bComet(rand){ var g=new THREE.Group();
+    var nuc=new THREE.Mesh(pick(POOL.ast,rand), new THREE.MeshStandardMaterial({color:0x8a8f96,roughness:1})); nuc.scale.setScalar(0.5); g.add(nuc);
+    var coma=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(220,235,255,1)"],[0.4,"rgba(150,190,255,.5)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.5})); coma.scale.set(2.4,2.4,1); coma.material.fog=false; g.add(coma);
+    var tp=[]; for(var i=0;i<170;i++){ var t=rand(); tp.push(t*18+0.5,(rand()-0.5)*t*3,(rand()-0.5)*t*3); }
+    var tg=new THREE.BufferGeometry(); tg.setAttribute("position",new THREE.Float32BufferAttribute(tp,3));
+    var tail=new THREE.Points(tg,new THREE.PointsMaterial({color:0xaecdff,size:0.12,sizeAttenuation:true,transparent:true,opacity:0.5,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); tail.fog=false; g.add(tail);
+    g.userData={base:3+rand()*2, off:24}; return g; }
+
+  function bBlackHole(rand){ var g=new THREE.Group();
+    g.add(new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0x000000})));
+    var pals=[["#fff2c0","#ff7a3a","#7a3ae0","255,200,120"],["#e6f2ff","#6aa8ff","#3a4ad0","150,190,255"],["#ffe0f0","#ff6ab0","#9a3a7a","255,150,190"],["#e0fff4","#46d0c0","#2a7a9a","120,230,210"]];
+    var P=pals[(rand()*pals.length)|0], c1=new THREE.Color(P[0]), c2=new THREE.Color(P[1]), c3=new THREE.Color(P[2]);
+    var inner=1.3+rand()*0.25, span=1.9+rand()*1.3, p=[],col=[];
+    for(var i=0;i<1500;i++){ var rr=inner+Math.pow(rand(),0.5)*span, a=rand()*6.283, y=(rand()-0.5)*0.05*rr; p.push(Math.cos(a)*rr,y,Math.sin(a)*rr);
+      var t=(rr-inner)/span, cc=t<0.5?c1.clone().lerp(c2,t*2):c2.clone().lerp(c3,(t-0.5)*2); col.push(cc.r,cc.g,cc.b); }
+    var dg=new THREE.BufferGeometry(); dg.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); dg.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var disk=new THREE.Points(dg,new THREE.PointsMaterial({vertexColors:true,size:0.07,sizeAttenuation:true,transparent:true,opacity:0.75,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); disk.fog=false; disk.rotation.x=0.85+rand()*0.9; disk.rotation.z=(rand()-0.5)*0.7; g.add(disk);
+    var rc=P[3];
+    var ring=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(0,0,0,0)"],[0.60,"rgba(0,0,0,0)"],[0.70,"rgba("+rc+",.9)"],[0.80,"rgba("+rc+",.25)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.6})); ring.scale.setScalar(inner*3.3); ring.material.fog=false; g.add(ring);
+    g.userData={base:4.5+rand()*4, off:16, spin:disk}; return g; }
+
+  function bBinary(rand){ var g=new THREE.Group(), cols=["#cfe0ff","#fff6e8","#ffd9a0","#ff9a6a"];
+    for(var i=0;i<2;i++){ var col=cols[(rand()*cols.length)|0], off=(i?1:-1)*(1.2+rand()*0.6);
+      var core=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:col})); core.scale.setScalar(0.45+rand()*0.3); core.position.x=off; g.add(core);
+      var glow=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(255,255,255,1)"],[0.17,col],[0.5,"rgba(130,85,45,.4)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.6})); glow.scale.set(3.2,3.2,1); glow.position.x=off; glow.material.fog=false; g.add(glow); }
+    g.userData={base:3+rand()*2, off:22, star:true}; return g; }
+
+  function bMeteors(rand){ var g=new THREE.Group(), s=genRock(70000+(uid++)*7);
+    for(var i=0;i<28;i++){ var m=new THREE.Mesh(pick(POOL.ast,rand), new THREE.MeshStandardMaterial({map:s.map,normalMap:s.normal,normalScale:V2(0.85),roughness:1,metalness:0,color:0x7a7570}));
+      m.position.set((rand()*2-1)*13,(rand()*2-1)*13,(rand()*2-1)*11); m.scale.setScalar(0.1+rand()*0.35); m.rotation.set(rand()*6,rand()*6,rand()*6); g.add(m); }
+    g.userData={base:2+rand()*1, off:40, spread:true, fastspin:true}; return g; }
+
+  function bWormhole(rand){ var g=new THREE.Group();
+    g.add(new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0x010206})));
+    var ring=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(0,0,0,0)"],[0.55,"rgba(0,0,0,0)"],[0.66,"rgba(150,210,255,.95)"],[0.78,"rgba(90,130,255,.3)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.9})); ring.scale.set(5,5,1); ring.material.fog=false; g.add(ring);
+    var p=[],col=[], ca=new THREE.Color("#a6d6ff"), cb=new THREE.Color("#5a4ad8");
+    for(var i=0;i<1100;i++){ var t=rand(), rr=1.3+t*2.8, a=rand()*6.283+t*9, y=(rand()-0.5)*0.18*rr; p.push(Math.cos(a)*rr,Math.sin(a)*rr,y); var cc=ca.clone().lerp(cb,t); col.push(cc.r,cc.g,cc.b); }
+    var dg=new THREE.BufferGeometry(); dg.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); dg.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var sw=new THREE.Points(dg,new THREE.PointsMaterial({vertexColors:true,size:0.07,sizeAttenuation:true,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); sw.fog=false; g.add(sw);
+    g.userData={base:5+rand()*4, off:18, swirl:sw}; return g; }
+
+  function bPlanetaryNebula(rand){ var g=new THREE.Group();
+    var core=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(220,245,255,1)"],[0.3,"rgba(70,160,255,.9)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.85}));
+    core.scale.set(2.2,2.2,1); core.material.fog=false; g.add(core);
+    var shell=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(0,0,0,0)"],[0.45,"rgba(0,0,0,0)"],[0.62,"rgba(255,150,70,.9)"],[0.8,"rgba(255,90,40,.25)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.8}));
+    shell.scale.set(6.5,6.5,1); shell.material.fog=false; g.add(shell);
+    g.userData={base:30+rand()*20, off:12}; return g; }
+  function bSupernovaRemnant(rand){ var g=new THREE.Group(), p=[], col=[], c1=new THREE.Color("#ff9a7a"), c2=new THREE.Color("#ff4a6a"), c3=new THREE.Color("#c08aff");
+    for(var i=0;i<1800;i++){ var th=rand()*6.283, ph=Math.acos(rand()*2-1), rr=1.6+(rand()-0.5)*0.8+(rand()<0.3?0.3*rand():0);
+      p.push(rr*Math.sin(ph)*Math.cos(th), rr*Math.cos(ph), rr*Math.sin(ph)*Math.sin(th));
+      var cc=(rand()<0.6?c1:c2).clone().lerp(c3,rand()*0.4); col.push(cc.r,cc.g,cc.b); }
+    var geo=new THREE.BufferGeometry(); geo.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var pts=new THREE.Points(geo,new THREE.PointsMaterial({vertexColors:true,size:0.07,sizeAttenuation:true,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); pts.fog=false; g.add(pts);
+    var pulsar=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(255,255,255,1)"],[0.25,"rgba(190,220,255,.9)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.9})); pulsar.scale.set(0.5,0.5,1); pulsar.material.fog=false; g.add(pulsar);
+    g.userData={base:9+rand()*5, off:16}; return g; }
+  function bOrangeNebula(rand){ var g=new THREE.Group(), tex=genNebula(81000+(uid++)*7,"#ff9a4a","#b8501e");
+    var m=new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.7}); m.fog=false;
+    var sp=new THREE.Sprite(m); sp.scale.setScalar(2.6+rand()*1.2); sp.material.rotation=rand()*6.28; g.add(sp);
+    var sg=[]; for(var i=0;i<120;i++) sg.push((rand()*2-1)*1.3,(rand()*2-1)*1.3,(rand()*2-1)*0.6);
+    var geo=new THREE.BufferGeometry(); geo.setAttribute("position",new THREE.Float32BufferAttribute(sg,3));
+    var st=new THREE.Points(geo,new THREE.PointsMaterial({color:0xffd2a0,size:0.045,sizeAttenuation:true,transparent:true,opacity:0.8,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); st.fog=false; g.add(st);
+    g.userData={base:30+rand()*24, off:12, through:true}; return g; }
+  function bQuasar(rand){ var g=new THREE.Group();
+    var core=new THREE.Sprite(new THREE.SpriteMaterial({map:softSprite([[0,"rgba(255,255,240,1)"],[0.2,"rgba(255,220,150,.95)"],[1,"rgba(0,0,0,0)"]]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.95}));
+    core.scale.set(2.4,2.4,1); core.material.fog=false; g.add(core);
+    var p=[],col=[], c1=new THREE.Color("#fff2c0"), c2=new THREE.Color("#ff8a3a");
+    for(var i=0;i<1200;i++){ var rr=0.9+Math.pow(rand(),0.5)*2.2, a=rand()*6.283, y=(rand()-0.5)*0.05*rr; p.push(Math.cos(a)*rr,y,Math.sin(a)*rr);
+      var cc=c1.clone().lerp(c2,rr/3.2); col.push(cc.r,cc.g,cc.b); }
+    var dg=new THREE.BufferGeometry(); dg.setAttribute("position",new THREE.Float32BufferAttribute(p,3)); dg.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var disk=new THREE.Points(dg,new THREE.PointsMaterial({vertexColors:true,size:0.07,sizeAttenuation:true,transparent:true,opacity:0.8,depthWrite:false,blending:THREE.AdditiveBlending,map:GSTAR})); disk.fog=false; disk.rotation.x=0.4+rand()*0.5; disk.rotation.z=(rand()-0.5)*0.6; g.add(disk);
+    var jm=new THREE.LineBasicMaterial({color:0xbfe8ff,transparent:true,opacity:0.6,depthWrite:false,blending:THREE.AdditiveBlending});
+    [[-1,0.02],[1,0.02],[-1,-0.02],[1,-0.02]].forEach(function(j){ var pts=[new THREE.Vector3(0,0,0), new THREE.Vector3(j[0]*9,j[0]*9*0.6,j[1])]; g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),jm)); });
+    g.userData={base:5+rand()*3, off:16}; return g; }
+
+  var STAGES=[
+    {p:0.20, b:[[bPlanet,3],[bGasGiant,1.7],[bMoon,1.2],[bAsteroids,0.9],[bMeteors,0.9]]},
+    {p:0.40, b:[[bStar,2.4],[bBinary,1.4],[bComet,1.5],[bPlanet,0.5]]},
+    {p:0.60, b:[[bCluster,2.2],[bNebula,2.2],[bStar,0.8],[bComet,0.9]]},
+    {p:0.80, b:[[bGalaxy,3],[bCluster,0.9],[bNebula,0.9]]},
+    {p:1.10, b:[[bBlackHole,1.0],[bWormhole,1.3],[bGalaxy,1.5],[bNebula,1.2]]}
+  ];
+  var lastBuilder=null;
+  function stageFor(pr){ for(var i=0;i<STAGES.length;i++) if(pr<STAGES[i].p) return STAGES[i].b; return STAGES[STAGES.length-1].b; }
+  function pickBuilder(r,pr){ var set=stageFor(pr), w=0,i; for(i=0;i<set.length;i++) w+=set[i][1]; var x=r()*w;
+    for(i=0;i<set.length;i++){ x-=set[i][1]; if(x<0) return set[i][0]; } return set[0][0]; }
+
+  /* ---------- starfield ---------- */
+  (function stars(){ var pos=[], col=[], rand=rng(77), tint=[new THREE.Color(0xffffff),new THREE.Color(0xbfd0ff),new THREE.Color(0xffd8b0),new THREE.Color(0xdfe6ff),new THREE.Color(0xffc9a0)];
+    function star(r,th,ph,bright){ var x=r*Math.sin(ph)*Math.cos(th), y=r*Math.cos(ph), z=r*Math.sin(ph)*Math.sin(th);
+      pos.push(x,y,z); var c=tint[(rand()*tint.length)|0].clone().multiplyScalar(bright); col.push(c.r,c.g,c.b); }
+    var i;
+    var _starN=_mob?1800:3400, _mwN=_mob?900:1900;
+    for(i=0;i<_starN;i++) star(140+rand()*900, rand()*6.283, Math.acos(rand()*2-1), 0.4+rand()*0.55);
+    var tilt=0.6, ct=Math.cos(tilt), st=Math.sin(tilt);
+    for(i=0;i<_mwN;i++){ var r=160+rand()*860, a=rand()*6.283, yb=(rand()+rand()+rand()-1.5)*r*0.09;
+      var X=r*Math.cos(a), Z=r*Math.sin(a), Y=yb, Y2=Y*ct-Z*st, Z2=Y*st+Z*ct;
+      pos.push(X,Y2,Z2); var c=tint[(rand()*tint.length)|0].clone().multiplyScalar(0.28+rand()*0.4); col.push(c.r,c.g,c.b); }
+    var g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3)); g.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+    var m=new THREE.PointsMaterial({vertexColors:true,size:1.3,sizeAttenuation:true,transparent:true,opacity:0.9,depthWrite:false,map:softSprite([[0,"rgba(255,255,255,1)"],[0.5,"rgba(255,255,255,.5)"],[1,"rgba(255,255,255,0)"]]),alphaTest:0.02}); m.fog=false;
+    window.__stars=new THREE.Points(g,m); scene.add(window.__stars);
+  })();
+
+  /* ---------- falling stars ---------- */
+  var shooters=[];
+  (function makeShooters(){ for(var i=0;i<3;i++){
+    var geo=new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute([0,0,0,0,0,0],3));
+    var ln=new THREE.Line(geo, new THREE.LineBasicMaterial({color:0xcfe4ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending})); ln.frustumCulled=false; ln.material.fog=false; scene.add(ln);
+    shooters.push({ln:ln, t:2, delay:6+Math.random()*18, start:new THREE.Vector3(), dir:new THREE.Vector3(), len:20, dur:0.7}); } })();
+  function fireShooter(sh){ sh.t=0; sh.dur=0.5+Math.random()*0.5; sh.len=16+Math.random()*26;
+    sh.start.set((Math.random()*2-1)*80, 25+Math.random()*35, -40-Math.random()*60);
+    sh.dir.set((Math.random()*2-1)*1.1, -1-Math.random()*0.5, (Math.random()*2-1)*0.3).normalize(); }
+
+  /* ---------- deep nebula backdrop ---------- */
+  var bgs=[], BGPAL=["#2a3570","#4a2c6a","#1f4a66","#53304f","#2a5a52","#5a2f3f","#3a3f80","#264a30"],
+      BGTEX=softSprite([[0,"rgba(255,255,255,1)"],[0.5,"rgba(255,255,255,.5)"],[1,"rgba(0,0,0,0)"]]), _fog=new THREE.Color();
+  (function bg(){ var rand=rng(303);
+    for(var i=0;i<5;i++){ var m=new THREE.SpriteMaterial({map:BGTEX,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0.02+rand()*0.025,color:new THREE.Color(BGPAL[(rand()*BGPAL.length)|0])}); m.fog=false;
+      var sp=new THREE.Sprite(m); sp.userData={bz:i*(1400/7), seg:-999, x:(rand()*2-1)*650, y:(rand()*2-1)*380, sc:280+rand()*380}; scene.add(sp); bgs.push(sp); }
+  })();
+
+  /* ---------- the flythrough pool ---------- */
+  var bodies=[], NB=8, CORRIDOR=950, FARZ=720, SPEED=0, catalogued=0;
+  var jr=rng(9090);
+  function recycleBody(B,seg){
+    for(var ci=B.children.length-1; ci>=0; ci--){ var c=B.children[ci]; B.remove(c);
+      c.traverse(function(x){ if(x.geometry&&x.geometry.dispose&&!(x.geometry.userData&&x.geometry.userData.pooled))x.geometry.dispose();
+        if(x.material){ var mm=x.material; if(mm.map&&mm.map._gen)mm.map.dispose(); if(mm.normalMap&&mm.normalMap._gen)mm.normalMap.dispose(); if(mm.dispose)mm.dispose(); } }); }
+    catalogued++;
+    if(catalogued>=16 && catalogued<=18){ B.userData.skip=true; B.userData.seg=seg; return; }
+    B.userData.skip=false;
+    var bld=pickBuilder(jr,progress); if(bld===lastBuilder) bld=pickBuilder(jr,progress); lastBuilder=bld; var o=bld(jr);
+    while(o.children.length){ B.add(o.children[0]); }
+    var u=o.userData, headOn=jr()<0.34, oRange=(u.off||28)*(headOn?0.22:1.6);
+    B.userData.sc=u.base; B.userData.through=!!u.through; B.userData.star=!!u.star; B.userData.spread=!!u.spread;
+    B.userData.x=(jr()*2-1)*oRange; B.userData.y=(jr()*2-1)*oRange*0.9;
+    var spn=u.fastspin?0.7:0.18;
+    B.userData.sx=(jr()-0.5)*0.4; B.userData.sy=spn+jr()*(u.fastspin?0.9:0.55);
+    var scv=(jr()<0.12?1.4+jr()*0.6:0.9+jr()*0.5); B.userData.seg=seg; B.scale.setScalar(u.base*scv);
+  }
+  (function buildPool(){ for(var i=0;i<NB;i++){ var B=new THREE.Group();
+    B.userData={ base:i*(CORRIDOR/NB), seg:-999, sc:1, x:0, y:0, sx:0, sy:0.2 };
+    recycleBody(B,0); scene.add(B); bodies.push(B); } })();
+
+  /* camera / input */
+  var mx=0,my=0,tmx=0,tmy=0;
+  window.addEventListener("pointermove",function(e){ mx=(e.clientX/window.innerWidth-0.5); my=(e.clientY/window.innerHeight-0.5); });
+  function resize(){ var w=window.innerWidth,h=window.innerHeight; renderer.setSize(w,h,false); composer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+  window.addEventListener("resize",resize); resize();
+
+  /* dismiss loader */
+  var loaderEl=document.getElementById("loader-space");
+  var firstFrame=true;
+  var loaderTimeout=setTimeout(function(){ if(firstFrame){ firstFrame=false; loaderEl.classList.add("done"); setTimeout(function(){ loaderEl.style.display="none"; },700); } }, 6000);
+
+  var idleT=0, last=performance.now(), WARP=120;
+  function loop(now){
+    var dt=Math.min(0.05,(now-last)/1000); last=now;
+    var spin=reduce?0.4:1.0;
+
+    idleT += dt*(reduce?0.07:0.2);
+    var visual = idleT;
+
+    for(var bi=0; bi<bodies.length; bi++){
+      var B=bodies[bi], u=B.userData;
+      var raw=u.base + visual*WARP;
+      var seg=Math.floor(raw/CORRIDOR);
+      if(seg!==u.seg) recycleBody(B,seg);
+      var z=-FARZ + ((raw%CORRIDOR)+CORRIDOR)%CORRIDOR;
+      B.position.set(u.x, u.y, z);
+      B.rotation.y += dt*u.sy*spin; B.rotation.x += dt*u.sx*spin;
+      B.visible = !u.skip && ((z<8) || u.through);
+      var f = (!u.through && z>-22) ? Math.max(0,Math.min(1,(-z)/22)) : 1;
+      B.traverse(function(c){ if(!c.material || c.material.opacity===undefined || !c.material.transparent) return;
+        if(c.userData.bo===undefined) c.userData.bo=c.material.opacity;
+        c.material.opacity=c.userData.bo*f; });
+    }
+
+    var BGLOOP=1400, BGFAR=950, BGSPEED=WARP*0.16;
+    for(var gi=0; gi<bgs.length; gi++){ var S=bgs[gi], su=S.userData, braw=su.bz+visual*BGSPEED, bseg=Math.floor(braw/BGLOOP);
+      if(bseg!==su.seg){ su.seg=bseg; S.material.color.set(BGPAL[(Math.random()*BGPAL.length)|0]); su.x=(Math.random()*2-1)*650; su.y=(Math.random()*2-1)*380; su.sc=280+Math.random()*440; S.material.opacity=0.015+Math.random()*0.03; }
+      var bz=-BGFAR+((braw%BGLOOP)+BGLOOP)%BGLOOP; S.position.set(su.x,su.y,bz); S.scale.setScalar(su.sc); }
+
+    for(var si=0; si<shooters.length; si++){ var sh=shooters[si];
+      if(sh.t>=1){ sh.delay-=dt; if(sh.delay<=0){ fireShooter(sh); } else { sh.ln.material.opacity=0; continue; } }
+      sh.t += dt/sh.dur;
+      var head=sh.start.clone().add(sh.dir.clone().multiplyScalar(sh.t*sh.len*3.4));
+      var tail=head.clone().add(sh.dir.clone().multiplyScalar(-sh.len));
+      var pa=sh.ln.geometry.attributes.position; pa.setXYZ(0,tail.x,tail.y,tail.z); pa.setXYZ(1,head.x,head.y,head.z); pa.needsUpdate=true;
+      sh.ln.material.opacity=Math.sin(Math.min(1,sh.t)*Math.PI)*0.9;
+      if(sh.t>=1){ sh.delay=12+Math.random()*26; }
+    }
+
+    tmx+=(mx-tmx)*0.04; tmy+=(my-tmy)*0.04;
+    camera.position.set(tmx*6, -tmy*4, 0);
+    camera.rotation.set(tmy*0.12, -tmx*0.18 + Math.sin(now*0.00006)*0.04, Math.sin(now*0.0001)*0.02);
+    if(window.__stars) window.__stars.rotation.y += dt*0.002*spin;
+
+    composer.render();
+
+    if(firstFrame){ firstFrame=false; clearTimeout(loaderTimeout); loaderEl.classList.add("done"); setTimeout(function(){ loaderEl.style.display="none"; },700); }
+
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  var track = document.getElementById('hcTrack');
+  if(!track) return;
+  var cards = Array.from(track.querySelectorAll('.hc-card'));
+  var dotsWrap = document.getElementById('hcDots');
+  var prevBtn = document.getElementById('hcPrev');
+  var nextBtn = document.getElementById('hcNext');
+  var n = cards.length;
+  var current = Math.floor(n / 2);
+  var autoTimer;
+  var posClasses = ['hc-center','hc-l1','hc-r1','hc-l2','hc-r2','hc-hide'];
+
+  cards.forEach(function(c, i){
+    var dot = document.createElement('button');
+    dot.className = 'hc-dot';
+    dot.dataset.index = i;
+    dotsWrap.appendChild(dot);
+    c.addEventListener('click', function(e){
+      if(!c.classList.contains('hc-center')){ e.preventDefault(); goTo(i); }
+    });
+  });
+  var dots = Array.from(dotsWrap.querySelectorAll('.hc-dot'));
+
+  function update(){
+    cards.forEach(function(c, i){
+      posClasses.forEach(function(p){ c.classList.remove(p); });
+      var offset = ((i - current) % n + n) % n;
+      if(offset > Math.floor(n / 2)) offset -= n;
+      var pos;
+      if(offset === 0) pos = 'hc-center';
+      else if(offset === -1) pos = 'hc-l1';
+      else if(offset === 1) pos = 'hc-r1';
+      else if(offset === -2) pos = 'hc-l2';
+      else if(offset === 2) pos = 'hc-r2';
+      else pos = 'hc-hide';
+      c.classList.add(pos);
+    });
+    dots.forEach(function(d, i){ d.classList.toggle('active', i === current); });
+  }
+
+  function goTo(i){
+    current = ((i % n) + n) % n;
+    update();
+    resetAuto();
+  }
+
+  prevBtn.addEventListener('click', function(){ goTo(current - 1); });
+  nextBtn.addEventListener('click', function(){ goTo(current + 1); });
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ goTo(parseInt(d.dataset.index)); });
+  });
+
+  function resetAuto(){
+    clearInterval(autoTimer);
+    autoTimer = setInterval(function(){ goTo(current + 1); }, 4000);
+  }
+
+  update();
+  resetAuto();
+
+  var startX = 0;
+  track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive: true});
+  track.addEventListener('touchend', function(e){
+    var diff = startX - e.changedTouches[0].clientX;
+    if(Math.abs(diff) > 40){ diff > 0 ? goTo(current + 1) : goTo(current - 1); }
+  });
+})();
+</script>
+  <script src="/assets/mobile-nav.js" defer></script>
+  <script src="/assets/forms.js" defer></script>
+</body>
+</html>
