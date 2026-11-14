@@ -60,12 +60,18 @@ function loadPageDocument(page) {
   return request;
 }
 
-function currentPage() {
-  const name = location.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "index";
-  return validPages.has(name) ? name : "index";
+function pageFromPath(pathname, hash = "") {
+  const name = pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "index";
+  if (name === "faculty" || hash === "#faculty") return "about";
+  return validPages.has(name) ? name : null;
 }
 
-function pathFor(page) {
+function currentPage() {
+  return pageFromPath(location.pathname, location.hash) || "index";
+}
+
+function pathFor(page, hash = "") {
+  if (page === "about" && hash === "#faculty") return "/faculty";
   return page === "index" ? "/" : `/${page}`;
 }
 
@@ -76,8 +82,10 @@ export default function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (/\.html$/i.test(location.pathname)) {
-      history.replaceState({}, "", `${pathFor(page)}${location.search}${location.hash}`);
+    const cleanPath = pathFor(page, location.hash);
+    const cleanHash = cleanPath === "/faculty" ? "" : location.hash;
+    if (location.pathname !== cleanPath || location.hash !== cleanHash) {
+      history.replaceState({}, "", `${cleanPath}${location.search}${cleanHash}`);
     }
   }, []);
 
@@ -173,8 +181,11 @@ export default function App() {
   }, [documentData, page]);
 
   useEffect(() => {
-    if (readyPage !== page || !location.hash) return;
-    const targetId = decodeURIComponent(location.hash.slice(1));
+    if (readyPage !== page) return;
+    const targetId = location.pathname.replace(/\/$/, "") === "/faculty"
+      ? "faculty"
+      : decodeURIComponent(location.hash.slice(1));
+    if (!targetId) return;
     requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ block: "start" }));
   }, [readyPage, page]);
 
@@ -183,10 +194,11 @@ export default function App() {
     if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const destination = new URL(anchor.href, location.href);
     if (destination.origin !== location.origin) return;
-    const next = destination.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "index";
-    if (!validPages.has(next)) return;
+    const next = pageFromPath(destination.pathname, destination.hash);
+    if (!next) return;
     event.preventDefault();
-    history.pushState({}, "", `${pathFor(next)}${destination.hash}`);
+    const targetPath = pathFor(next, destination.hash);
+    history.pushState({}, "", `${targetPath}${targetPath === "/faculty" ? "" : destination.hash}`);
     if (next === page) {
       if (destination.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(destination.hash.slice(1)))?.scrollIntoView({ block: "start" }));
       return;
@@ -202,8 +214,8 @@ export default function App() {
     if (!anchor) return;
     const destination = new URL(anchor.href, location.href);
     if (destination.origin !== location.origin) return;
-    const targetPage = destination.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "index";
-    if (validPages.has(targetPage) && targetPage !== page) loadPageDocument(targetPage).catch(() => {});
+    const targetPage = pageFromPath(destination.pathname, destination.hash);
+    if (targetPage && targetPage !== page) loadPageDocument(targetPage).catch(() => {});
   }
 
   if (error) return <main className="app-message" role="alert">{error}</main>;
