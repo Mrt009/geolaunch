@@ -82,6 +82,28 @@ export default function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const blockContextMenu = (event) => event.preventDefault();
+    const blockInspectShortcuts = (event) => {
+      const key = event.key.toLowerCase();
+      const modifier = event.ctrlKey || event.metaKey;
+      const inspectShortcut = (modifier && event.shiftKey && ["i", "j", "c"].includes(key))
+        || (modifier && !event.shiftKey && key === "u")
+        || (event.metaKey && event.altKey && ["i", "j", "c", "u"].includes(key));
+      if (event.key === "F12" || inspectShortcut) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    };
+
+    document.addEventListener("contextmenu", blockContextMenu, true);
+    window.addEventListener("keydown", blockInspectShortcuts, true);
+    return () => {
+      document.removeEventListener("contextmenu", blockContextMenu, true);
+      window.removeEventListener("keydown", blockInspectShortcuts, true);
+    };
+  }, []);
+
+  useEffect(() => {
     const cleanPath = pathFor(page, location.hash);
     const cleanHash = cleanPath === "/faculty" ? "" : location.hash;
     if (location.pathname !== cleanPath || location.hash !== cleanHash) {
