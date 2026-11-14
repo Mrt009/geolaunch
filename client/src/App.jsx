@@ -71,7 +71,7 @@ function currentPage() {
 }
 
 function pathFor(page, hash = "") {
-  if (page === "about" && hash === "#faculty") return "/faculty";
+  if (page === "about" && (hash === "#faculty" || location.pathname.replace(/\.html$/i, "") === "/faculty")) return "/faculty";
   return page === "index" ? "/" : `/${page}`;
 }
 
@@ -197,10 +197,13 @@ export default function App() {
     const next = pageFromPath(destination.pathname, destination.hash);
     if (!next) return;
     event.preventDefault();
-    const targetPath = pathFor(next, destination.hash);
+    const targetPath = destination.pathname.replace(/\/$/, "") === "/faculty"
+      ? "/faculty"
+      : pathFor(next, destination.hash);
     history.pushState({}, "", `${targetPath}${targetPath === "/faculty" ? "" : destination.hash}`);
     if (next === page) {
-      if (destination.hash) requestAnimationFrame(() => document.getElementById(decodeURIComponent(destination.hash.slice(1)))?.scrollIntoView({ block: "start" }));
+      const targetId = targetPath === "/faculty" ? "faculty" : decodeURIComponent(destination.hash.slice(1));
+      if (targetId) requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ block: "start" }));
       return;
     }
     const cached = pageDataCache.get(next);
