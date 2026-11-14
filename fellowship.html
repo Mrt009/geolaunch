@@ -265,7 +265,7 @@
       .wwo__dome { position: relative; left: auto; top: auto; transform: none; width: min(100%, 420px) !important; margin: 20px auto 28px; }
       .wwo__dome svg { width: 100%; }
     }
-    .apply-section { background: var(--gray-light); border-radius: 24px; padding: 60px 50px; margin-top: 40px; }
+    .apply-section { background: var(--gray-light); border-radius: 24px; padding: 60px 50px; margin-top: 40px; scroll-margin-top: 110px; }
     .apply-section h2 { font-family: var(--font-heading); font-size: 32px; font-weight: 800; margin-bottom: 12px; }
     .apply-section > p { color: var(--text-secondary); margin-bottom: 24px; }
     .apply-form { display: flex; flex-direction: column; gap: 16px; max-width: 600px; }
@@ -334,7 +334,7 @@
               <li><svg viewBox="0 0 24 24" fill="none"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Joint IP and open-source contributions</li>
               <li><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>6&ndash;12 month engagement, renewable</li>
             </ul>
-            <a href="#apply" class="ft-cta ft-cta--a">Explore Track A <span>&rarr;</span></a>
+            <a href="#apply" class="ft-cta ft-cta--a" data-fellowship-track="track-a">Explore Track A <span>&rarr;</span></a>
           </div>
 
           <div class="ft-card ft-card--b">
@@ -354,7 +354,7 @@
               <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M3 21v-1a7 7 0 017-7h4a7 7 0 017 7v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Letter of recommendation on completion</li>
               <li><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>3&ndash;6 month engagement with extension option</li>
             </ul>
-            <a href="#apply" class="ft-cta ft-cta--b">Explore Track B <span>&rarr;</span></a>
+            <a href="#apply" class="ft-cta ft-cta--b" data-fellowship-track="track-b">Explore Track B <span>&rarr;</span></a>
           </div>
         </div>
       </div>
@@ -460,7 +460,7 @@
     <hr class="section-divider">
 
     <div class="section">
-      <div class="apply-section">
+      <div class="apply-section" id="apply">
         <h2>Apply Now</h2>
         <p>Rolling applications accepted year-round. We review applications on a cohort basis every quarter.</p>
         <form class="apply-form">
@@ -469,10 +469,10 @@
           <div><label>Current Affiliation <em>*</em></label><input type="text" required placeholder="University or organization"></div>
           <div>
             <label>Fellowship Track <em>*</em></label>
-            <select required>
+            <select id="fellowship-track" name="fellowship_track" required>
               <option value="">Select a track...</option>
-              <option>Track A — Research With Us (Faculty/Postdoc)</option>
-              <option>Track B — Research Under Us (Student/Associate)</option>
+              <option value="track-a">Track A — Research With Us (Faculty/Postdoc)</option>
+              <option value="track-b">Track B — Research Under Us (Student/Associate)</option>
             </select>
           </div>
           <div>

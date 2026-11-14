@@ -1,4 +1,11 @@
 (() => {
+  document.querySelectorAll("[data-fellowship-track]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const select = document.querySelector("#fellowship-track");
+      if (select) select.value = button.dataset.fellowshipTrack;
+    });
+  });
+
   const selectors = [".signup-form", ".contact-form", ".apply-form"];
   const forms = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
   if (!forms.length) return;
