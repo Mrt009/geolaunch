@@ -61,12 +61,12 @@ function loadPageDocument(page) {
 }
 
 function currentPage() {
-  const name = location.pathname.split("/").pop()?.replace(/\.html$/i, "") || "index";
+  const name = location.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "index";
   return validPages.has(name) ? name : "index";
 }
 
 function pathFor(page) {
-  return page === "index" ? "/" : `/${page}.html`;
+  return page === "index" ? "/" : `/${page}`;
 }
 
 export default function App() {
@@ -74,6 +74,12 @@ export default function App() {
   const [documentData, setDocumentData] = useState(null);
   const [readyPage, setReadyPage] = useState(null);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (/\.html$/i.test(location.pathname)) {
+      history.replaceState({}, "", `${pathFor(page)}${location.search}${location.hash}`);
+    }
+  }, []);
 
   useEffect(() => {
     const onPopState = () => setPage(currentPage());
@@ -176,8 +182,8 @@ export default function App() {
     const anchor = event.target.closest("a[href]");
     if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const destination = new URL(anchor.href, location.href);
-    if (destination.origin !== location.origin || !/\.html$/i.test(destination.pathname)) return;
-    const next = destination.pathname.split("/").pop().replace(/\.html$/i, "") || "index";
+    if (destination.origin !== location.origin) return;
+    const next = destination.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "index";
     if (!validPages.has(next)) return;
     event.preventDefault();
     history.pushState({}, "", `${pathFor(next)}${destination.hash}`);
@@ -195,8 +201,8 @@ export default function App() {
     const anchor = event.target.closest("a[href]");
     if (!anchor) return;
     const destination = new URL(anchor.href, location.href);
-    if (destination.origin !== location.origin || !/\.html$/i.test(destination.pathname)) return;
-    const targetPage = destination.pathname.split("/").pop().replace(/\.html$/i, "") || "index";
+    if (destination.origin !== location.origin) return;
+    const targetPage = destination.pathname.split("/").filter(Boolean).pop()?.replace(/\.html$/i, "") || "index";
     if (validPages.has(targetPage) && targetPage !== page) loadPageDocument(targetPage).catch(() => {});
   }
 
