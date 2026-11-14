@@ -3,7 +3,14 @@ const NOTIFY_TO = "matrika@georbit.org";
 
 const reply = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
-  headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+  headers: {
+    "content-type": "application/json; charset=utf-8",
+    "cache-control": "no-store",
+    "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "referrer-policy": "no-referrer"
+  }
 });
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
@@ -45,8 +52,14 @@ export async function onRequestPost({ request, env }) {
   if (env.FORMS_ENABLED !== "true") return reply({ ok: false, error: "Form submissions are disabled." }, 503);
   if (!env.GEORBIT_DB) return reply({ ok: false, error: "Form storage is not configured." }, 503);
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) {
-    return reply({ ok: false, error: "Request origin is not allowed." }, 403);
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) {
+        return reply({ ok: false, error: "Request origin is not allowed." }, 403);
+      }
+    } catch {
+      return reply({ ok: false, error: "Request origin is not allowed." }, 403);
+    }
   }
   if (Number(request.headers.get("content-length") || 0) > 15000) {
     return reply({ ok: false, error: "Submission is too large." }, 413);

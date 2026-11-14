@@ -1,0 +1,7 @@
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-+ACUvcl5UuT06W3ZHfrOwf8PnK9SGbjf5jzL9ZwvGSg=' 'sha256-3Vpz00oiJ83oOipu14ZMs2HcFH6o0RV+x4eNFo0KzJI=' 'sha256-9dhu/tkeLe84ZxNlkpXrPEDEFsk/HFdnbhkM/brsRLw=' 'sha256-Bfa++PHGIwazmCSnp8ALUU2fgGN4gPw3ItQtXLzAMQw=' 'sha256-EtAgQLah6T6Azz+HvMbLhjEN+0EgTfEQRdExTNst3ps=' 'sha256-HLy+IjemBlJPScp1IS9XxEW7OYuPRgBQ8LLh2MXfbTI=' 'sha256-N5rHgdRZtIwH9fPSkXPkHfW6DGbapp6TtAat9d2PCu4=' 'sha256-QSU5nvdOEAiMa1VfWumOhe1O/LySH68a+zlw5NYsbCQ=' 'sha256-XYTpt0tFA5BEIxKsVTy3i/uybJ5fieDyUhMYwuDUP2s=' 'sha256-Xap/TYqvJO4wHo4hqqBQV8PZLy1OL046O3edUkjwpOA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
